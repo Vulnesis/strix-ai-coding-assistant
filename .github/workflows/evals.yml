@@ -118,7 +118,7 @@ jobs:
 
       - name: Wire the agents on this runner
         if: steps.gate.outputs.skip != 'true'
-        run: vulnetix agent install
+        run: vulnesis agent install
 
       # Trigger and ground-truth layers. `--agents` with no value drives every
       # agent found on the runner; the dispatch input narrows it.
