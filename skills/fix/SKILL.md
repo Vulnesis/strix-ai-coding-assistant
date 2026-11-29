@@ -2,7 +2,7 @@
 name: fix
 description: 'Concrete remediation proposal with Safe Harbour confidence — version bump, inline as first-party code, patch, workaround, or advisory. Use when applying a fix for a triaged CVE, evaluating fix-type trade-offs across registry / source / distro patches, producing rollback-safe manifest edits with dry-run verification, or generating a CycloneDX SBOM after the fix lands.'
 license: Apache-2.0
-allowed-tools: Bash(vulnetix:*) Read Grep Glob Edit
+allowed-tools: Bash(vulnesis:*) Read Grep Glob Edit
 argument-hint: <vuln-id>
 user-invocable: true
 model: sonnet
@@ -23,7 +23,7 @@ metadata:
 
 ## Don't use for
 
-- Just understanding the CVE — use `vulnetix_vuln` (MCP) or `vulnetix vdb vuln <id>` or `vulnetix_exploits` (MCP).
+- Just understanding the CVE — use `vulnetix_vuln` (MCP) or `vulnesis vdb vuln <id>` or `vulnetix_exploits` (MCP).
 - Verifying the fix landed — use `verify-fix`.
 - Resolving a peer-dep conflict that blocks the fix — use `dep-resolve`.
 - Building a multi-CVE upgrade plan — use the `@dep-upgrade-orchestrator` agent.
@@ -157,7 +157,7 @@ The step-by-step workflow (CLI calls, branching logic, output assembly) lives in
 
 ## Error Handling
 
-- If `vulnetix vdb fixes` returns no results, inform the user that no official fix is available yet. **Automatically check for Snort rules** by running `vulnetix vdb traffic-filters "$ARGUMENTS" -o json` — if rules exist, present them as an immediate network-level mitigation. Also suggest workarounds or monitoring. Still record the vuln in `.vulnetix/memory.yaml` with `status: under_investigation`.
+- If `vulnesis vdb fixes` returns no results, inform the user that no official fix is available yet. **Automatically check for Snort rules** by running `vulnesis vdb traffic-filters "$ARGUMENTS" -o json` — if rules exist, present them as an immediate network-level mitigation. Also suggest workarounds or monitoring. Still record the vuln in `.vulnetix/memory.yaml` with `status: under_investigation`.
 - If the package is not found in the repository, confirm with the user whether it's a transitive dependency. Record as `status: not_affected`, `justification: component_not_present` if confirmed absent.
 - If manifest format is complex (Gradle, multi-module Maven), ask the user which file to edit
 - If breaking changes are expected, warn the user and recommend testing thoroughly
@@ -176,10 +176,10 @@ The step-by-step workflow (CLI calls, branching logic, output assembly) lives in
 
 ## Integration with Other Skills
 
-- If exploits are known, suggest running `vulnetix vdb exploits $ARGUMENTS` first to understand impact
+- If exploits are known, suggest running `vulnesis vdb exploits $ARGUMENTS` first to understand impact
 - After fixing, suggest re-running `vulnetix_package_search` (MCP) if adding new dependencies as alternatives
 - The `vulnetix_exploits` (MCP) and `vulnetix_package_search` (MCP) skills also read and contribute to `.vulnetix/memory.yaml` — decisions made in any skill are visible to all others
-- **When no patch is available, Safe Harbour is low (< 0.35), or the user's triage decision is not a patch** (e.g., `risk-accepted`, `deferred`, `mitigated`), automatically fetch Snort rules via `vulnetix vdb traffic-filters "$ARGUMENTS" -o json` and offer them as an interim network-level defense. Present each rule's `rawText` for direct IDS/IPS deployment.
+- **When no patch is available, Safe Harbour is low (< 0.35), or the user's triage decision is not a patch** (e.g., `risk-accepted`, `deferred`, `mitigated`), automatically fetch Snort rules via `vulnesis vdb traffic-filters "$ARGUMENTS" -o json` and offer them as an interim network-level defense. Present each rule's `rawText` for direct IDS/IPS deployment.
 
 ## Edge cases & gotchas
 
@@ -187,6 +187,6 @@ The step-by-step workflow (CLI calls, branching logic, output assembly) lives in
 - The `.fixes.registry[]` array is empty for many ecosystems — distros and source patches are often the only options. Check `.summary.{registryFixes,distributionPatches,sourceFixes}` counts first.
 - `kevRequiredAction` is the authoritative CISA directive — 300-400 chars typical. Never truncate when presenting to the user.
 - `exploitationMaturity.factors.crowdSecSightings` is the count of real-world attacks. Treat > 100 as "weaponised in the wild".
-- Dry-run scan with `vulnetix scan --evaluate-sca --severity high --exploits weaponized` returns non-zero exit if a weaponised vuln remains — use that as the gate.
+- Dry-run scan with `vulnesis scan --evaluate-sca --severity high --exploits weaponized` returns non-zero exit if a weaponised vuln remains — use that as the gate.
 - The 5 fix types (A0 inline, A version bump, B patch, C workaround, D advisory) are ranked by user-impact, not by reliability. Inline is highest-control but highest-maintenance.
 - For `not-affected` decisions backed by reachability analysis, set `decision.choice: not-affected` (closed enum) — arbitrary strings break the dashboard.

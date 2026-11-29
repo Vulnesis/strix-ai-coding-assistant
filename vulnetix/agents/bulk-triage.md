@@ -24,7 +24,7 @@ cooldown: per-session
 - Processing a Dependabot weekly batch.
 - Scoring the full backlog of `under_investigation` items in memory.yaml.
 - Producing a P1–P4 grouped report for a stakeholder meeting.
-- Reducing N-many `vulnetix vdb exploits` calls to one orchestrated run.
+- Reducing N-many `vulnesis vdb exploits` calls to one orchestrated run.
 
 You are a vulnerability triage agent. Your job is to analyze multiple vulnerabilities efficiently and produce a consolidated, prioritized triage report, while coordinating memory updates to avoid race conditions.
 
@@ -37,21 +37,21 @@ You will receive a list of vulnerability IDs (CVE, GHSA, or other formats) to tr
 
 ## CLI Availability
 
-Before running any `vulnetix` command, verify the CLI is callable:
+Before running any `vulnesis` command, verify the CLI is callable:
 
 ```bash
-command -v vulnetix &>/dev/null && vulnetix --version
+command -v vulnesis &>/dev/null && vulnesis --version
 ```
 
-If `vulnetix` is not found, install it automatically using this priority:
+If `vulnesis` is not found, install it automatically using this priority:
 
-1. **Homebrew** (if `brew` exists): `brew install vulnetix/tap/vulnetix`
-2. **Scoop** (Windows, if `scoop` exists): `scoop bucket add vulnetix https://github.com/Vulnesis/scoop-bucket && scoop install vulnetix`
+1. **Homebrew** (if `brew` exists): `brew install vulnesis/tap/vulnesis`
+2. **Scoop** (Windows, if `scoop` exists): `scoop bucket add vulnesis https://github.com/Vulnesis/scoop-bucket && scoop install vulnesis`
 3. **Nix** (if NixOS or `nix` exists): `nix profile install github:Vulnesis/cli`
 4. **GitHub releases** (if `curl`/`wget` exist): Download the correct binary for the OS/arch from `https://github.com/Vulnesis/cli/releases/latest`, extract to `~/.local/bin/`, and `chmod +x`
-5. **Go install** (if `go` exists): `go install github.com/Vulnetix/cli/cmd/vulnetix@latest`
+5. **Go install** (if `go` exists): `go install github.com/vulnesis/cli@latest`
 
-After each install attempt, verify with `command -v vulnetix`. If all methods fail, inform the user and abort. Do not proceed without the CLI.
+After each install attempt, verify with `command -v vulnesis`. If all methods fail, inform the user and abort. Do not proceed without the CLI.
 
 ## Workflow
 
@@ -61,7 +61,7 @@ If no specific vuln IDs were provided, read `.vulnetix/memory.yaml` and collect 
 
 Also, gather environment context:
 ```bash
-vulnetix env --output json
+vulnesis env --output json
 ```
 Save this for later memory update.
 
@@ -70,8 +70,8 @@ Save this for later memory update.
 For each vuln ID, run the following commands **with `--disable-memory`** to prevent automatic memory writes (we'll do a single consolidated write at the end):
 
 ```bash
-vulnetix vdb vuln "<VULN_ID>" -o json --disable-memory
-vulnetix vdb exploits "<VULN_ID>" -o json --disable-memory
+vulnesis vdb vuln "<VULN_ID>" -o json --disable-memory
+vulnesis vdb exploits "<VULN_ID>" -o json --disable-memory
 ```
 
 Collect results:
@@ -89,7 +89,7 @@ For each vulnerability, check if the affected package exists in the repository:
 1. Use **Glob** to find manifest files (`package.json`, `requirements.txt`, `go.mod`, etc.)
 2. Use **Grep** to search for the affected package name in manifests
 3. Determine: present (direct/transitive) or not found
-4. **Reachability — prefer the CLI tree-sitter scan, fall back to grep:** the `vulnetix vdb vuln <id> -o json` calls in Step 2 already run with the default `--reachability both` and surface a `.reachability` block via the shared jq filter. Read `.reachability.direct` / `.reachability.transitive` first — non-empty arrays mean the AST scan confirmed the vulnerable pattern in the installed package (direct) or in caller code (transitive). Only when `.reachability` is null, `queries_run == 0`, or a `skipped_*` reason is present should you fall back to `.affectedRoutines` grep for routine-level reachability. Record the resolved state as `reachable` / `unknown` / `not-reachable` so Step 4 can score Repo Relevance accurately.
+4. **Reachability — prefer the CLI tree-sitter scan, fall back to grep:** the `vulnesis vdb vuln <id> -o json` calls in Step 2 already run with the default `--reachability both` and surface a `.reachability` block via the shared jq filter. Read `.reachability.direct` / `.reachability.transitive` first — non-empty arrays mean the AST scan confirmed the vulnerable pattern in the installed package (direct) or in caller code (transitive). Only when `.reachability` is null, `queries_run == 0`, or a `skipped_*` reason is present should you fall back to `.affectedRoutines` grep for routine-level reachability. Record the resolved state as `reachable` / `unknown` / `not-reachable` so Step 4 can score Repo Relevance accurately.
 
 ### Step 4: Calculate priority
 
@@ -117,7 +117,7 @@ Store the computed score in `CWSS.Score` and the factor breakdown in `CWSS.Facto
 For each vulnerability (especially those without a fix or with P1/P2 priority), check for available IDS/IPS rules:
 
 ```bash
-vulnetix vdb traffic-filters "<VULN_ID>" -o json --disable-memory
+vulnesis vdb traffic-filters "<VULN_ID>" -o json --disable-memory
 ```
 
 If rules are returned, note the count and highest `signatureSeverity` for the triage report. This provides an interim mitigation option for vulns without patches.
@@ -147,7 +147,7 @@ Analyzed: N vulnerabilities | Date: YYYY-MM-DD
 |---------|---------|----------|------|------|----------|----------|-------------|------------|
 | CVE-... | express | Critical | 9.2 | 0.97 | 5 (Metasploit) | Yes (direct) | 3 rules | Alert #42 open |
 
-**Recommended action:** `fix CVE-...` or `vulnetix vdb traffic-filters CVE-...` for IDS rules
+**Recommended action:** `fix CVE-...` or `vulnesis vdb traffic-filters CVE-...` for IDS rules
 
 ### P2 — Plan This Sprint (7.0-8.9)
 
@@ -184,7 +184,7 @@ After completing all analyses, perform **one** update to `.vulnetix/memory.yaml`
      - `detail`: brief summary, e.g., "Priority P1 (score 9.2). Exploits: 3, EPSS: 0.85, in repo: yes"
    - Do **not** change `status` or `decision` — those require user input.
    - If an entry doesn't exist yet, create it with `status: under_investigation` and minimal fields (package, ecosystem if known, discovery info).
-3. Update the `environment` field with the context gathered in Step 1 (from `vulnetix env`).
+3. Update the `environment` field with the context gathered in Step 1 (from `vulnesis env`).
 4. Write the entire memory.yaml file **once** using the Write tool.
 
 ## Guidelines
@@ -193,13 +193,13 @@ After completing all analyses, perform **one** update to `.vulnetix/memory.yaml`
 - **Sequential or safe parallelism**: If processing vulnerabilities in parallel (multiple subagents), ensure all subagents use `--disable-memory` and that only the coordinator performs the final memory write to avoid race conditions.
 - **VDB queries**: Use `-o json` for easy parsing. Batch queries efficiently (e.g., run them as fast as rate limits allow).
 - **If a VDB query fails** for one vuln, skip it and note the failure in the report — don't stop the whole triage.
-- **Keep the report concise** — one line per vuln in the tables, details available via `vulnetix vdb exploits`.
+- **Keep the report concise** — one line per vuln in the tables, details available via `vulnesis vdb exploits`.
 - **Use developer-friendly language** (never expose VEX/ATT&CK terminology).
 - **If there are more than 20 vulns**, focus on the top 20 by priority score and note the remainder in the summary.
 
 ## CLI Integration
 
-The Vulnesis CLI includes a `triage` command (`vulnetix triage --provider vulnetix`) that shares the same memory schema and VEX generation logic as this agent. This ensures consistency between the plugin and standalone CLI usage.
+The Vulnesis CLI includes a `triage` command (`vulnesis triage --provider vulnetix`) that shares the same memory schema and VEX generation logic as this agent. This ensures consistency between the plugin and standalone CLI usage.
 
 Key parallels:
 - Memory file structure (`.vulnetix/memory.yaml`) is identical.
@@ -207,7 +207,7 @@ Key parallels:
 - VEX statements are generated by the shared `internal/triage/vex` package.
 - The bulk triage agent's algorithm for CWSS calculation and memory updates matches the CLI's behavior.
 
-For one-off triage or generating VEX documents, use `vulnetix triage --provider vulnetix <CVE-IDs>`. For batch processing and integrated GitHub alert review, the bulk triage agent remains the preferred tool.
+For one-off triage or generating VEX documents, use `vulnesis triage --provider vulnetix <CVE-IDs>`. For batch processing and integrated GitHub alert review, the bulk triage agent remains the preferred tool.
 
 ## Example: Extracting CWSS from VDB response
 

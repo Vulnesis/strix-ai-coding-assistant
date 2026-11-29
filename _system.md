@@ -21,7 +21,7 @@ graph TB
         MCP["MCP server<br/>mcp.vulnes.is<br/>31 tools · data lookups"]
         CLI["Vulnesis CLI<br/>local scan, manifest edits,<br/>community tier"]
         SK["18 skills<br/>local procedures"]
-        HK["3 hooks<br/>vulnetix agent hook"]
+        HK["3 hooks<br/>vulnesis agent hook"]
         MEM[".vulnetix/memory.yaml<br/>durable decisions"]
     end
 
@@ -54,7 +54,7 @@ CLI-only, always.
 Stated once in `skills/_lib/contract.md` and never restated:
 
 1. `vulnetix_*` MCP tools, if the agent has them.
-2. `vulnetix` on PATH.
+2. `vulnesis` on PATH.
 3. Install it: brew → scoop → nix → the install script.
 4. Credentials, in the CLI's own order — env vars, then `.vulnetix/credentials.json`,
    then the OS keyring, then `.netrc`.
@@ -62,7 +62,7 @@ Stated once in `skills/_lib/contract.md` and never restated:
 
 ## Hooks
 
-One binary, three events. `vulnetix agent hook` reads the host's payload on stdin
+One binary, three events. `vulnesis agent hook` reads the host's payload on stdin
 and writes the host's response on stdout.
 
 | Hook | Event | Question |
@@ -123,7 +123,7 @@ fire, which is worse than not registering it.
 
 Codex 0.153 added a hook trust gate. An untrusted hook is skipped with no error
 and no output, so writing the config is not the same as the guard running.
-`vulnetix agent install` says so.
+`vulnesis agent install` says so.
 
 ## Layout
 
@@ -161,8 +161,8 @@ this plugin used — `triggers`, `chain`, `outputBudget`, `cooldown` — move un
 `allowed-tools` is space-separated and scoped per skill:
 
 ```yaml
-allowed-tools: Bash(vulnetix:*) Read Grep Glob        # read-only
-allowed-tools: Bash(vulnetix:*) Read Grep Glob Edit   # edits manifests
+allowed-tools: Bash(vulnesis:*) Read Grep Glob        # read-only
+allowed-tools: Bash(vulnesis:*) Read Grep Glob Edit   # edits manifests
 ```
 
 No skill gets bare `Bash`. No read-only skill gets `Write`.
@@ -185,7 +185,7 @@ write at the end.
 `.vulnetix/capabilities.yaml` records which tools this machine has and which
 project markers this repository has, so a skill can scope itself.
 
-`vulnetix agent capabilities` writes it. It was a shell hook until it moved into
+`vulnesis agent capabilities` writes it. It was a shell hook until it moved into
 Go, which is when it started being correct: the old detector tested for the
 `.github/workflows` directory, so a repository with an empty one reported CI it
 did not have, and it reported `auth_status: unauthenticated` for an authenticated

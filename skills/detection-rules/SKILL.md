@@ -2,7 +2,7 @@
 name: detection-rules
 description: 'IDS/IPS detection content for a CVE — Snort/Suricata-compatible rules, YARA signatures, ProjectDiscovery Nuclei templates, traffic-filter rules. Capability-aware: skips families when the binary is not installed (no Snort = no Snort output). Use when deploying defences for a CVE without a patch, augmenting SAST with active detection, or feeding the SOC engineering pipeline.'
 license: Apache-2.0
-allowed-tools: Bash(vulnetix:*) Read Grep Glob Write
+allowed-tools: Bash(vulnesis:*) Read Grep Glob Write
 argument-hint: <vuln-id>
 user-invocable: true
 model: sonnet
@@ -25,7 +25,7 @@ metadata:
 
 - Executing the rules — this skill writes files; the user runs the engine.
 - Patching the underlying issue — use `fix`.
-- Single-CVE enrichment — use `vulnetix_vuln` (MCP) or `vulnetix vdb vuln <id>`.
+- Single-CVE enrichment — use `vulnetix_vuln` (MCP) or `vulnesis vdb vuln <id>`.
 
 ## Conventions
 
@@ -49,14 +49,14 @@ For each family in `detection_stack`:
 
 ```bash
 # Snort/Suricata
-vulnetix vdb snort-rules get "$ARGUMENTS" -o json
-vulnetix vdb traffic-filters "$ARGUMENTS" -o json
+vulnesis vdb snort-rules get "$ARGUMENTS" -o json
+vulnesis vdb traffic-filters "$ARGUMENTS" -o json
 
 # YARA
-vulnetix vdb yara-rules get "$ARGUMENTS" -o json
+vulnesis vdb yara-rules get "$ARGUMENTS" -o json
 
 # Nuclei
-vulnetix vdb nuclei get "$ARGUMENTS" -o json
+vulnesis vdb nuclei get "$ARGUMENTS" -o json
 ```
 
 Skip families absent from `detection_stack` to avoid wasted API calls.
@@ -72,9 +72,9 @@ Write rule content to `.vulnetix/detection/<VULN_ID>/`:
 Use `--format rules` / `--format yaml` against the same subcommand:
 
 ```bash
-vulnetix vdb snort-rules list --cve-id "$ARGUMENTS" --format rules > .vulnetix/detection/$ARGUMENTS/snort.rules
-vulnetix vdb yara-rules list --cve-id "$ARGUMENTS" --format rules > .vulnetix/detection/$ARGUMENTS/vuln.yar
-vulnetix vdb nuclei get "$ARGUMENTS" --format yaml > .vulnetix/detection/$ARGUMENTS/nuclei.yaml
+vulnesis vdb snort-rules list --cve-id "$ARGUMENTS" --format rules > .vulnetix/detection/$ARGUMENTS/snort.rules
+vulnesis vdb yara-rules list --cve-id "$ARGUMENTS" --format rules > .vulnetix/detection/$ARGUMENTS/vuln.yar
+vulnesis vdb nuclei get "$ARGUMENTS" --format yaml > .vulnetix/detection/$ARGUMENTS/nuclei.yaml
 ```
 
 ## Step 4: Render report

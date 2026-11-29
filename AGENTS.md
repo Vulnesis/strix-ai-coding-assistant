@@ -51,17 +51,17 @@ The plugin's runtime dependency. Every skill and command shells out to CLI subco
 
 | CLI Command | Used By | VDB API Endpoint |
 |-------------|---------|------------------|
-| `vulnetix vdb vuln <id>` | vuln, exploits, fix, remediation skills | `GET /v1/vuln/{id}` |
-| `vulnetix vdb vulns <pkg>` | vuln skill (package mode) | `GET /v1/{package}/vulns` |
-| `vulnetix vdb metrics <id>` | vuln, exploits skills | `GET /v1/vuln/{id}` (metrics) |
-| `vulnetix vdb exploits <id>` | exploits skill | `GET /v1/exploits/{id}` |
-| `vulnetix vdb fixes <id>` | fix skill | `GET /v1/vuln/{id}/fixes` |
-| `vulnetix vdb exploits-search` | exploits-search skill, vdb-exploits-search cmd | `GET /v1/exploits` |
-| `vulnetix vdb remediation <id>` | remediation skill, vdb-remediation cmd | `GET /v2/vuln/{id}/remediation-plan` |
-| `vulnetix auth status` | hooks (auth check) | — |
-| `vulnetix env` | context enrichment | — |
+| `vulnesis vdb vuln <id>` | vuln, exploits, fix, remediation skills | `GET /v1/vuln/{id}` |
+| `vulnesis vdb vulns <pkg>` | vuln skill (package mode) | `GET /v1/{package}/vulns` |
+| `vulnesis vdb metrics <id>` | vuln, exploits skills | `GET /v1/vuln/{id}` (metrics) |
+| `vulnesis vdb exploits <id>` | exploits skill | `GET /v1/exploits/{id}` |
+| `vulnesis vdb fixes <id>` | fix skill | `GET /v1/vuln/{id}/fixes` |
+| `vulnesis vdb exploits-search` | exploits-search skill, vdb-exploits-search cmd | `GET /v1/exploits` |
+| `vulnesis vdb remediation <id>` | remediation skill, vdb-remediation cmd | `GET /v2/vuln/{id}/remediation-plan` |
+| `vulnesis auth status` | hooks (auth check) | — |
+| `vulnesis env` | context enrichment | — |
 
-The CLI handles authentication (API key via `vulnetix auth login`), request signing, and JSON response parsing.
+The CLI handles authentication (API key via `vulnesis auth login`), request signing, and JSON response parsing.
 
 ### VDB API (`../vdb-api`)
 

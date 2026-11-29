@@ -2,7 +2,7 @@
 name: eol-check
 description: 'End-of-life detection for runtimes (Node, Python, Java, Go, .NET) and key packages — surfaces past-EOL items, items reaching EOL within 90 days, and EOL base images for containers. Use when planning a runtime upgrade, auditing for unsupported versions, gating a deploy against EOL deps, or producing a remediation roadmap.'
 license: Apache-2.0
-allowed-tools: Bash(vulnetix:*) Read Grep Glob
+allowed-tools: Bash(vulnesis:*) Read Grep Glob
 argument-hint: "[--strict]"
 user-invocable: true
 model: sonnet
@@ -23,7 +23,7 @@ metadata:
 
 ## Don't use for
 
-- Vulnerability scanning — use `vulnetix scan --sca` or `repo-impact`.
+- Vulnerability scanning — use `vulnesis scan --sca` or `repo-impact`.
 - License auditing — use `license-check`.
 
 ## Conventions
@@ -37,7 +37,7 @@ Read `.vulnetix/capabilities.yaml`. Use `derived.primary_package_manager` and `r
 ## Step 2: Run gated scan
 
 ```bash
-vulnetix scan --block-eol -o json
+vulnesis scan --block-eol -o json
 ```
 
 Exit code is non-zero on EOL hits. Capture findings.
@@ -47,7 +47,7 @@ Exit code is non-zero on EOL hits. Capture findings.
 For each detected runtime, fetch authoritative dates:
 
 ```bash
-vulnetix vdb product "<runtime>" -o json   # node, python, java, golang, dotnet
+vulnesis vdb product "<runtime>" -o json   # node, python, java, golang, dotnet
 ```
 
 ## Step 4: Render
@@ -65,8 +65,8 @@ If `--strict`, also flag versions reaching EOL within 90 days.
 
 ## Edge cases & gotchas
 
-- `vulnetix scan --block-eol` exits non-zero on EOL hits — wrap with `|| true` to capture without aborting.
-- EOL dates are from `vulnetix vdb product` — authoritative for major runtimes, less complete for niche libraries.
+- `vulnesis scan --block-eol` exits non-zero on EOL hits — wrap with `|| true` to capture without aborting.
+- EOL dates are from `vulnesis vdb product` — authoritative for major runtimes, less complete for niche libraries.
 - `--strict` mode flags items reaching EOL within 90 days. Default mode only flags past-EOL.
 - Container base images need a Dockerfile/Containerfile in the repo; the skill cannot scan a `--image` registry tag without one.
 - For runtimes with overlapping LTS schedules (Node 18 vs 20), EOL dates can shift; re-run periodically rather than caching.

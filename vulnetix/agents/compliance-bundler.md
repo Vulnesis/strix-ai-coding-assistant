@@ -36,10 +36,10 @@ Read `.vulnetix/capabilities.yaml`. Note `binaries.cosign`, `binaries.syft`.
 OUT=".vulnetix/compliance/$(date -u +%Y%m%dT%H%M%SZ)"
 mkdir -p "$OUT"
 
-vulnetix scan -o json-cyclonedx > "$OUT/sbom.cdx.json" &
-vulnetix license -o json-spdx > "$OUT/licenses.spdx.json" &
-vulnetix scan --evaluate-sast --evaluate-secrets --evaluate-sca -o json-sarif > "$OUT/findings.sarif" &
-vulnetix triage --provider vulnetix --vex-format cyclonedx -o json > "$OUT/vex.cdx.json" &
+vulnesis scan -o json-cyclonedx > "$OUT/sbom.cdx.json" &
+vulnesis license -o json-spdx > "$OUT/licenses.spdx.json" &
+vulnesis scan --evaluate-sast --evaluate-secrets --evaluate-sca -o json-sarif > "$OUT/findings.sarif" &
+vulnesis triage --provider vulnetix --vex-format cyclonedx -o json > "$OUT/vex.cdx.json" &
 [[ "$has_syft" == "true" ]] && syft "$(pwd)" -o cyclonedx-json > "$OUT/sbom.syft.cdx.json" &
 wait
 ```
@@ -63,8 +63,8 @@ Compute sha256 sums for every artifact. Write `$OUT/manifest.json` and a Markdow
 If user passes `--upload`:
 
 ```bash
-vulnetix upload --file "$OUT/sbom.cdx.json"
-vulnetix upload --file "$OUT/vex.cdx.json"
+vulnesis upload --file "$OUT/sbom.cdx.json"
+vulnesis upload --file "$OUT/vex.cdx.json"
 ```
 
 ## Stage 6: Report

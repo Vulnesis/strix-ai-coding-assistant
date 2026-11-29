@@ -2,7 +2,7 @@
 name: dep-resolve
 description: 'Dependency-conflict resolution when a `fix` version bump fails — diagnose the peer-dep tree, find a compatible safe version set, propose package-manager overrides (`overrides`/`resolutions`/`replace`/`[patch]`), fall back to safe-harbour inline patching. Use when an upgrade is blocked by transitive constraints, a peer-dep conflict surfaces, or you need to override a vulnerable transitive without bumping the parent.'
 license: Apache-2.0
-allowed-tools: Bash(vulnetix:*) Read Grep Glob Edit Bash(npm:*) Bash(yarn:*) Bash(pnpm:*) Bash(pip:*) Bash(cargo:*) Bash(go:*)
+allowed-tools: Bash(vulnesis:*) Read Grep Glob Edit Bash(npm:*) Bash(yarn:*) Bash(pnpm:*) Bash(pip:*) Bash(cargo:*) Bash(go:*)
 argument-hint: <package-name> [--target-version X]
 user-invocable: true
 model: sonnet
@@ -55,8 +55,8 @@ Pick the command for the detected package manager. Capture the dep tree paths.
 ## Step 3: Pull safe-version graph
 
 ```bash
-vulnetix vdb versions "$PACKAGE" -o json
-vulnetix vdb fixes "$PACKAGE" -o json
+vulnesis vdb versions "$PACKAGE" -o json
+vulnesis vdb fixes "$PACKAGE" -o json
 ```
 
 For each candidate target version:

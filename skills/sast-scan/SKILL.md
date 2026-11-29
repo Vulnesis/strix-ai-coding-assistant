@@ -2,7 +2,7 @@
 name: sast-scan
 description: 'Static application security testing (SAST) for changed source files — Vulnesis''s built-in rule set plus optional Semgrep augmentation when `.semgrep` config is present. Use when reviewing a PR for code-level vulnerabilities, scanning a feature branch before merge, gating CI on critical findings, or running rule-specific checks for a known weakness class.'
 license: Apache-2.0
-allowed-tools: Bash(vulnetix:*) Read Grep Glob Bash(semgrep:*)
+allowed-tools: Bash(vulnesis:*) Read Grep Glob Bash(semgrep:*)
 argument-hint: "[--rule-id ID] [--paths file1 file2] [--baseline]"
 user-invocable: true
 model: sonnet
@@ -23,7 +23,7 @@ metadata:
 
 ## Don't use for
 
-- Dependency vulnerability scanning — use `vulnetix scan --sca`.
+- Dependency vulnerability scanning — use `vulnesis scan --sca`.
 - Secret detection — use `secret-scan`.
 - Container/IaC scanning — use `container-scan` / `iac-scan`.
 
@@ -44,11 +44,11 @@ If `--paths` given → scan those paths. Else scan files changed since `git merg
 ## Step 3: Run scan
 
 ```bash
-vulnetix sast --paths "$PATHS" -o json-sarif > .vulnetix/sast.${TIMESTAMP}.sarif
+vulnesis sast --paths "$PATHS" -o json-sarif > .vulnetix/sast.${TIMESTAMP}.sarif
 ```
 
 If `--rule-id` provided, pass through.
-If `--baseline`, also run `vulnetix scan --evaluate-sast --list-default-rules -o json` to record the rule set used.
+If `--baseline`, also run `vulnesis scan --evaluate-sast --list-default-rules -o json` to record the rule set used.
 
 ## Step 4: Augment with local Semgrep (conditional)
 

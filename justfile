@@ -30,4 +30,4 @@ check: validate test evals
 
 # Install the plugin into the coding agents on this machine.
 install:
-    vulnetix agent install
+    vulnesis agent install

@@ -2,7 +2,7 @@
 name: repo-impact
 description: 'Answer whether a specific advisory reaches anything in THIS repository — which manifest declares the package, at what version, whether the version is in range, and whether the vulnerable code is reachable. Use when someone asks "does CVE-… affect us", when triaging an advisory against a real codebase, or before spending effort on a fix.'
 license: Apache-2.0
-allowed-tools: Bash(vulnetix:*) Read Grep Glob
+allowed-tools: Bash(vulnesis:*) Read Grep Glob
 argument-hint: <CVE-…|GHSA-…>
 user-invocable: true
 model: sonnet
@@ -24,7 +24,7 @@ metadata:
 ## Don't use for
 
 - Looking the advisory up. That is `vulnetix_vuln` over MCP, or
-  `vulnetix vdb vuln <id>`, and it needs no skill. This skill exists for the half
+  `vulnesis vdb vuln <id>`, and it needs no skill. This skill exists for the half
   that needs the working tree.
 - Applying the fix — `fix`.
 - Confirming a fix landed — `verify-fix`.
@@ -53,7 +53,7 @@ mean opposite things.
 ## Step 1: Ask the tree, not the internet
 
 ```bash
-vulnetix scan --sca -o json
+vulnesis scan --sca -o json
 ```
 
 This resolves the actual dependency graph, including transitives, and anchors each
@@ -61,13 +61,13 @@ package to the manifest line that declares it. Grep is not a substitute: it miss
 transitives entirely, which is where most advisories land.
 
 If a scan was already recorded, `.vulnetix/memory.yaml` has it, and
-`vulnetix agent hook` puts a summary in front of the agent at session start.
+`vulnesis agent hook` puts a summary in front of the agent at session start.
 Reuse that when it is current, and say it is a snapshot.
 
 ## Step 2: Get the advisory's own facts
 
 ```bash
-vulnetix vdb vuln "$ARGUMENTS" -o json
+vulnesis vdb vuln "$ARGUMENTS" -o json
 ```
 
 Or `vulnetix_vuln` with `detail: summary` over MCP, which is about 10 KB rather
@@ -85,7 +85,7 @@ off-by-one here is the difference between an emergency and a non-event.
 ## Step 4: Reachability, when the CLI can answer it
 
 ```bash
-vulnetix scan --reachability -o json
+vulnesis scan --reachability -o json
 ```
 
 The advisory names affected routines; reachability says whether this repository

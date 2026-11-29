@@ -27,16 +27,16 @@ cooldown: per-session
 - Pre-major-release: upgrade as much as is safe.
 - Replacing N-many manual upgrade attempts with one orchestrated run.
 
-Multi-step agent for "upgrade everything safely". Composes `vulnetix agent capabilities`, scan, fix, verify-fix, dep-resolve and dependency-choice into one workflow.
+Multi-step agent for "upgrade everything safely". Composes `vulnesis agent capabilities`, scan, fix, verify-fix, dep-resolve and dependency-choice into one workflow.
 
 ## Stage 1: Capabilities
 
-Run `vulnetix agent capabilities --force`. Read `.vulnetix/capabilities.yaml`. If `derived.primary_package_manager == unknown`, ask the user which package manager to target.
+Run `vulnesis agent capabilities --force`. Read `.vulnetix/capabilities.yaml`. If `derived.primary_package_manager == unknown`, ask the user which package manager to target.
 
 ## Stage 2: Inventory
 
 ```bash
-vulnetix scan --evaluate-sca -o json --disable-memory > .vulnetix/upgrade/inventory.json
+vulnesis scan --evaluate-sca -o json --disable-memory > .vulnetix/upgrade/inventory.json
 ```
 
 Parse the result into a queue: each item is `(package, current, fixed_version_target, severity, vuln_id)` for any package with a known fix.
@@ -66,7 +66,7 @@ Memory writes are coordinated via `--disable-memory` on inner CLI calls, with a 
 ## Stage 5: Final verification
 
 ```bash
-vulnetix scan --evaluate-sca --severity high --exploits weaponized -o json
+vulnesis scan --evaluate-sca --severity high --exploits weaponized -o json
 ```
 
 Report any remaining critical/high items that didn't get fixed.

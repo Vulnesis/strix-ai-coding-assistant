@@ -2,7 +2,7 @@
 name: license-check
 description: 'Package license analysis — detect copyleft conflicts against a permissive policy, surface AGPL / SSPL / GPL contaminants, output SPDX SBOM with per-package license findings. Use when auditing a release for license compliance, vetting a new dependency''s license, building an OSS-attribution document, or producing a customer-facing license disclosure.'
 license: Apache-2.0
-allowed-tools: Bash(vulnetix:*) Read Grep Glob
+allowed-tools: Bash(vulnesis:*) Read Grep Glob
 argument-hint: "[--policy permissive|copyleft-aware|strict]"
 user-invocable: true
 model: sonnet
@@ -22,7 +22,7 @@ metadata:
 
 ## Don't use for
 
-- Vulnerability scanning — use `vulnetix scan --sca`.
+- Vulnerability scanning — use `vulnesis scan --sca`.
 - License text retrieval — use the package manager directly (`npm view <pkg> license`).
 
 ## Conventions
@@ -32,7 +32,7 @@ Follows `skills/_lib/contract.md`. In short: use the `vulnetix_*` MCP tools when
 ## Step 1: Run license analysis
 
 ```bash
-vulnetix license -o json-spdx > .vulnetix/licenses.${TIMESTAMP}.spdx.json
+vulnesis license -o json-spdx > .vulnetix/licenses.${TIMESTAMP}.spdx.json
 ```
 
 ## Step 2: Apply policy
@@ -50,7 +50,7 @@ User can override via `--policy`. Accept user-supplied allowlist via `.vulnetix/
 | Package | Version | License | Policy verdict | Action |
 ```
 
-Conflicts highlighted. Suggest replacement packages for blocked licenses (consult `vulnetix vdb packages search <name> --license <permitted>` if needed).
+Conflicts highlighted. Suggest replacement packages for blocked licenses (consult `vulnesis vdb packages search <name> --license <permitted>` if needed).
 
 ## Step 4: Compliance bundle hint
 

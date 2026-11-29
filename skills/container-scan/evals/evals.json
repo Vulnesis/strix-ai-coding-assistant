@@ -7,7 +7,7 @@
       "expected_output": "A Vulnetix container analysis of the Dockerfile with findings on base-image risk, EOL bases, exposed secrets, missing USER, root processes, healthchecks, and vulnerable system packages.",
       "expectations": [
         "`.vulnetix/capabilities.yaml` is read for `binaries.{docker,podman,trivy,grype,syft}` and `repo.{dockerfile,containerfile,compose}`",
-        "`vulnetix containers --paths $DOCKERFILE_PATHS -o json > .vulnetix/containers.${TIMESTAMP}.json` is invoked",
+        "`vulnesis containers --paths $DOCKERFILE_PATHS -o json > .vulnetix/containers.${TIMESTAMP}.json` is invoked",
         "Findings table includes columns Severity, Source, Issue, File / Layer, Fix",
         "A Hardening checklist section covers USER directive, healthcheck, pinned versions, layer minimisation",
         "Summary is written to `.vulnetix/containers/<timestamp>.summary.yaml` with finding counts by severity"
@@ -31,9 +31,9 @@
       "expected_output": "Syft-generated CycloneDX JSON SBOM alongside a Vulnetix/Trivy CVE table for the same image.",
       "expectations": [
         "`syft $IMAGE -o cyclonedx-json > .vulnetix/containers/${IMAGE//[\\/:]/_}.cdx.json` is invoked when `binaries.syft: true`",
-        "`vulnetix scan --enable-containers` or `vulnetix containers` is invoked for the Vulnetix layer",
+        "`vulnesis scan --enable-containers` or `vulnesis containers` is invoked for the Vulnetix layer",
         "Output table includes a Fix column with concrete remediation (e.g. base-image bump)",
-        "EOL base-image status is sourced from `vulnetix vdb product`",
+        "EOL base-image status is sourced from `vulnesis vdb product`",
         "Findings are split per service-name when the input is a docker-compose.yml"
       ]
     }

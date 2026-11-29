@@ -2,7 +2,7 @@
 name: dependency-choice
 description: 'Work through which package to add for a capability, and what each option costs — maintenance, licence, bundle weight, transitive risk, and whether the platform already does it. Use when someone needs a library for a job and has not picked one yet, when weighing two candidates, or when a package looks convenient but unmaintained.'
 license: Apache-2.0
-allowed-tools: Bash(vulnetix:*) Read Grep Glob
+allowed-tools: Bash(vulnesis:*) Read Grep Glob
 argument-hint: <capability or package name> [--ecosystem npm|pypi|...]
 user-invocable: true
 model: sonnet
@@ -69,7 +69,7 @@ If the user named a package, start there and find its realistic alternatives. If
 they named a capability, propose two or three.
 
 ```bash
-vulnetix vdb packages search "<term>" --ecosystem "<eco>" -o json
+vulnesis vdb packages search "<term>" --ecosystem "<eco>" -o json
 ```
 
 With MCP available, `vulnetix_package_search` returns the same thing already
@@ -80,8 +80,8 @@ shaped.
 Run these together rather than one after another — they are independent.
 
 ```bash
-vulnetix vdb packages get "<name>" --ecosystem "<eco>" -o json   # health, EOL, scorecard
-vulnetix vdb package-vulns "<name>" --ecosystem "<eco>" -o json  # advisory history
+vulnesis vdb packages get "<name>" --ecosystem "<eco>" -o json   # health, EOL, scorecard
+vulnesis vdb package-vulns "<name>" --ecosystem "<eco>" -o json  # advisory history
 ```
 
 MCP equivalents: `vulnetix_package_search`, `vulnetix_package_vulns`,

@@ -2,7 +2,7 @@
 name: container-scan
 description: 'Dockerfile / Containerfile / compose analysis plus optional Trivy / Grype / Syft composition when those binaries are present. Use when reviewing a Dockerfile PR, gating `docker build`, building an image SBOM, evaluating base-image risk, or auditing a registry image for CVEs.'
 license: Apache-2.0
-allowed-tools: Bash(vulnetix:*) Read Grep Glob Bash(syft:*) Bash(grype:*) Bash(trivy:*)
+allowed-tools: Bash(vulnesis:*) Read Grep Glob Bash(syft:*) Bash(grype:*) Bash(trivy:*)
 argument-hint: "[--paths Dockerfile1 Dockerfile2] [--image registry/img:tag]"
 user-invocable: true
 model: sonnet
@@ -38,13 +38,13 @@ Read `.vulnetix/capabilities.yaml`. Note: `binaries.{docker,podman,trivy,grype,s
 ## Step 2: Run Vulnesis container analysis
 
 ```bash
-vulnetix containers --paths "$DOCKERFILE_PATHS" -o json > .vulnetix/containers.${TIMESTAMP}.json
+vulnesis containers --paths "$DOCKERFILE_PATHS" -o json > .vulnetix/containers.${TIMESTAMP}.json
 ```
 
 Or:
 
 ```bash
-vulnetix scan --enable-containers --paths "$DOCKERFILE_PATHS" -o json
+vulnesis scan --enable-containers --paths "$DOCKERFILE_PATHS" -o json
 ```
 
 Captures: base-image risk, EOL bases, exposed secrets, missing `USER`, root processes, missing healthchecks, vulnerable system packages.
@@ -88,5 +88,5 @@ Write `.vulnetix/containers/<timestamp>.summary.yaml` with finding counts by sev
 - Compose files (docker-compose.yml) are scanned per-service; results are split per service-name.
 - `--image` requires the image to be pullable (registry auth via `docker login` / `podman login` first).
 - Trivy DB updates can take 30s on first run; subsequent invocations are cached.
-- EOL base-image detection uses `vulnetix vdb product` — same eol-status as `eol-check`.
+- EOL base-image detection uses `vulnesis vdb product` — same eol-status as `eol-check`.
 - Layer reordering recommendations are heuristic; if your build has a legitimate reason for the current order, the recommendation may be incorrect.

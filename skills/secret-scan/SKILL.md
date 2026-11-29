@@ -2,7 +2,7 @@
 name: secret-scan
 description: 'Hardcoded-secret detection — AWS keys, GitHub PATs, Slack tokens, Stripe keys, generic high-entropy strings. Pre-commit (`--staged-only`), explicit paths, or full repo. Use when guarding `git commit`, auditing a repo for leaked credentials, validating no secrets entered the diff before push, or producing a rotation list for an exposed-secret incident.'
 license: Apache-2.0
-allowed-tools: Bash(vulnetix:*) Read Grep Glob
+allowed-tools: Bash(vulnesis:*) Read Grep Glob
 argument-hint: "[--paths file1 file2] [--staged-only]"
 user-invocable: true
 model: sonnet
@@ -23,7 +23,7 @@ metadata:
 
 ## Don't use for
 
-- Vulnerability detection — use `sast-scan` or `vulnetix scan --sca`.
+- Vulnerability detection — use `sast-scan` or `vulnesis scan --sca`.
 - Validating an already-fixed leak — use git filter-repo or BFG to remove from history.
 
 ## Conventions
@@ -43,13 +43,13 @@ Read `.vulnetix/capabilities.yaml`. Note `binaries.git` (required for `--staged-
 ## Step 3: Run scan
 
 ```bash
-vulnetix secrets --paths "$PATHS" -o json > .vulnetix/secrets.${TIMESTAMP}.json
+vulnesis secrets --paths "$PATHS" -o json > .vulnetix/secrets.${TIMESTAMP}.json
 ```
 
 Or via integrated scan:
 
 ```bash
-vulnetix scan --evaluate-secrets --paths "$PATHS" -o json
+vulnesis scan --evaluate-secrets --paths "$PATHS" -o json
 ```
 
 ## Step 4: Render

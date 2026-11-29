@@ -18,11 +18,11 @@
       "prompt": "Just onboarded to this repo — what prior security decisions have already been made here?",
       "expected_output": "Dashboard rendering with both Open and Resolved tables so the user can see prior triage history and decisions.",
       "expectations": [
-        "If `.vulnetix/memory.yaml` is missing, output is exactly `No vulnerability data found. Run vulnetix vdb vuln <package> or vulnetix vdb exploits to start tracking.`",
+        "If `.vulnetix/memory.yaml` is missing, output is exactly `No vulnerability data found. Run vulnesis vdb vuln <package> or vulnesis vdb exploits to start tracking.`",
         "Resolved Vulnerabilities table includes columns ID, Package, Severity, Resolution, Decision, Date",
         "Date column uses the most recent `history` entry timestamp with `discovery.date` as fallback",
         "Entries with `decision.choice: risk-accepted` and `decision.choice: deferred` are surfaced under Resolved",
-        "Suggested next-action lines reference `vulnetix vdb exploits`, `fix`, or `fix` per state"
+        "Suggested next-action lines reference `vulnesis vdb exploits`, `fix`, or `fix` per state"
       ]
     },
     {
@@ -33,7 +33,7 @@
         "Open vulns with `status: under_investigation` and `status: affected` are both classified as Open",
         "Up to 5 suggested next-actions are printed for the top open vulns",
         "Manifest tracking table is rendered with Manifest, Ecosystem, Last Scanned, Vulns Found",
-        "Final line always reads `Use vulnetix vdb vuln <id> for detailed info on any vulnerability.`",
+        "Final line always reads `Use vulnesis vdb vuln <id> for detailed info on any vulnerability.`",
         "Table is capped at 50 rows when more than 200 vulns are tracked"
       ]
     }

@@ -2,7 +2,7 @@
 name: iac-scan
 description: 'Terraform / OpenTofu / Nix / k8s manifest misconfiguration detection — open security groups, missing encryption, public S3/GCS, IAM wildcards, plaintext secrets, missing tags. Use when reviewing an IaC PR, gating `terraform apply` / `tofu apply`, auditing existing state for drift, or building a compliance report for cloud configuration.'
 license: Apache-2.0
-allowed-tools: Bash(vulnetix:*) Read Grep Glob
+allowed-tools: Bash(vulnesis:*) Read Grep Glob
 argument-hint: "[--paths file1 file2]"
 user-invocable: true
 model: sonnet
@@ -38,7 +38,7 @@ Read `.vulnetix/capabilities.yaml`. Confirm `derived.has_iac: true` or `--paths`
 ## Step 2: Run scan
 
 ```bash
-vulnetix iac --paths "$PATHS" -o json > .vulnetix/iac.${TIMESTAMP}.json
+vulnesis iac --paths "$PATHS" -o json > .vulnetix/iac.${TIMESTAMP}.json
 ```
 
 Captures: open security groups, missing encryption, public S3/GCS, IAM wildcards, unpinned providers, secrets in plaintext, missing tags, unencrypted state backends.

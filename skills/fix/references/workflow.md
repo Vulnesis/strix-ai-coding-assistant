@@ -10,7 +10,7 @@ Before anything else:
 3. Check if the current vuln ID (from `$ARGUMENTS`) or any known aliases appear in the file
 4. If a prior entry exists:
    - Display to the user: `Previously seen: <vulnId> — Status: <developer-friendly status> (as of <date>). Reason: <decision reason>`
-   - If `cwss` data exists from a prior `vulnetix vdb exploits` analysis, display: `Priority: <P1/P2/P3/P4> (<score>) — "<priority description>"` and use the threat model context to inform fix urgency.
+   - If `cwss` data exists from a prior `vulnesis vdb exploits` analysis, display: `Priority: <P1/P2/P3/P4> (<score>) — "<priority description>"` and use the threat model context to inform fix urgency.
    - If status is `fixed` and no new information contradicts it, confirm the fix is still in place by checking the current installed version. If the version has regressed, update the status to `affected` and proceed with the fix workflow.
    - If status is `risk-accepted` or `not-affected`, ask: "You previously marked this as <status>. Has anything changed, or would you like to reassess?"
    - If status is `investigating` or `deferred`, proceed with the fix workflow and note this is a follow-up.
@@ -77,22 +77,22 @@ Before anything else:
 
 ### Step 0f: Ensure Vulnesis CLI is Available
 
-Before running any `vulnetix` command, verify the CLI is callable:
+Before running any `vulnesis` command, verify the CLI is callable:
 
 ```bash
-command -v vulnetix &>/dev/null && vulnetix --version
+command -v vulnesis &>/dev/null && vulnesis --version
 ```
 
-If `vulnetix` is not found, install it automatically using this priority:
+If `vulnesis` is not found, install it automatically using this priority:
 
-1. **Homebrew** (if `brew` exists): `brew install vulnetix/tap/vulnetix`
-2. **Scoop** (Windows, if `scoop` exists): `scoop bucket add vulnetix https://github.com/Vulnesis/scoop-bucket && scoop install vulnetix`
+1. **Homebrew** (if `brew` exists): `brew install vulnesis/tap/vulnesis`
+2. **Scoop** (Windows, if `scoop` exists): `scoop bucket add vulnesis https://github.com/Vulnesis/scoop-bucket && scoop install vulnesis`
 3. **Nix** (if NixOS or `nix` exists): `nix profile install github:Vulnesis/cli`
 4. **GitHub releases** (if `curl`/`wget` exist): Download the correct binary for the OS/arch from `https://github.com/Vulnesis/cli/releases/latest`, extract to `~/.local/bin/`, and `chmod +x`
-5. **Go install** (if `go` exists): `go install github.com/Vulnetix/cli/cmd/vulnetix@latest`
+5. **Go install** (if `go` exists): `go install github.com/vulnesis/cli@latest`
 
-After each install attempt, verify with `command -v vulnetix`. If all methods fail, inform the user:
-> Vulnesis CLI could not be installed automatically. Install manually: `brew install vulnetix/tap/vulnetix` (macOS/Linux), `scoop install vulnetix` (Windows), or download from https://github.com/Vulnesis/cli/releases
+After each install attempt, verify with `command -v vulnesis`. If all methods fail, inform the user:
+> Vulnesis CLI could not be installed automatically. Install manually: `brew install vulnesis/tap/vulnesis` (macOS/Linux), `scoop bucket add vulnesis https://github.com/Vulnesis/scoop-bucket && scoop install vulnesis` (Windows), or download from https://github.com/Vulnesis/cli/releases
 
 **Abort the skill if the CLI cannot be made available.** Do not proceed with partial results.
 
@@ -101,8 +101,8 @@ After each install attempt, verify with `command -v vulnetix`. If all methods fa
 Run the Vulnesis VDB fixes command for both V1 and V2 endpoints:
 
 ```bash
-vulnetix vdb fixes "$ARGUMENTS" -o json
-vulnetix vdb fixes "$ARGUMENTS" -o json -V v2
+vulnesis vdb fixes "$ARGUMENTS" -o json
+vulnesis vdb fixes "$ARGUMENTS" -o json -V v2
 ```
 
 **V1 response** (basic fixes):
@@ -154,8 +154,8 @@ vulnetix vdb fixes "$ARGUMENTS" -o json -V v2
 Get additional context about the vulnerability:
 
 ```bash
-vulnetix vdb vuln "$ARGUMENTS" -o json
-vulnetix vdb affected "$ARGUMENTS" -o json -V v2
+vulnesis vdb vuln "$ARGUMENTS" -o json
+vulnesis vdb affected "$ARGUMENTS" -o json -V v2
 ```
 
 Extract:
@@ -292,7 +292,7 @@ If no fix is available yet, provide temporary mitigations:
 - **Network isolation** (firewall rules, rate limiting)
 - **IDS/IPS Snort rules** — fetch traffic filter rules to detect and block exploit traffic:
   ```bash
-  vulnetix vdb traffic-filters "$ARGUMENTS" -o json
+  vulnesis vdb traffic-filters "$ARGUMENTS" -o json
   ```
   If rules are returned, present them to the user with deployment guidance (Snort, Suricata, or compatible IDS/IPS). Display the `rawText` field for each rule so the user can copy them directly into their IDS configuration. Note the `signatureSeverity` and `confidence` of each rule.
 - **Vendor-recommended workarounds** (from advisory)
@@ -446,7 +446,7 @@ mvn test             # Maven
 2. **Re-scan for the vulnerability and persist the CycloneDX SBOM:**
 ```bash
 mkdir -p .vulnetix/scans
-vulnetix scan --file <manifest> -f cdx17 > .vulnetix/scans/<sanitized-manifest>.cdx.json
+vulnesis scan --file <manifest> -f cdx17 > .vulnetix/scans/<sanitized-manifest>.cdx.json
 ```
    - Use the same naming convention as the pre-commit hook: replace `/` with `--` in the manifest path
    - This overwrites any prior SBOM for the same manifest, so `.vulnetix/scans/` always has the latest scan

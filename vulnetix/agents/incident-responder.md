@@ -27,7 +27,7 @@ cooldown: per-session
 - Coordinating detection deployment + patch + VEX in one workflow.
 - Producing a post-incident timeline of "what we knew when".
 
-Run when a CVE goes hot. Composes `repo-impact`, `vulnetix vdb iocs`, `detection-rules`, `verify-fix`, and `vex-publish`.
+Run when a CVE goes hot. Composes `repo-impact`, `vulnesis vdb iocs`, `detection-rules`, `verify-fix`, and `vex-publish`.
 
 ## Stage 1: Confirm scope + capabilities
 
@@ -36,12 +36,12 @@ Read `.vulnetix/capabilities.yaml`. If session-old, force refresh. Load `.vulnet
 Run in parallel (single message, multiple Bash calls):
 
 ```bash
-vulnetix vdb sightings "$VULN_ID" -o json --disable-memory
-vulnetix vdb kev get "$VULN_ID" -o json --disable-memory 2>/dev/null
-vulnetix vdb iocs "$VULN_ID" -o json --disable-memory
-vulnetix vdb attack-techniques "$VULN_ID" -o json --disable-memory
-vulnetix vdb fixes "$VULN_ID" -V v2 -o json --disable-memory
-vulnetix vdb remediation plan "$VULN_ID" -V v2 -o json --disable-memory
+vulnesis vdb sightings "$VULN_ID" -o json --disable-memory
+vulnesis vdb kev get "$VULN_ID" -o json --disable-memory 2>/dev/null
+vulnesis vdb iocs "$VULN_ID" -o json --disable-memory
+vulnesis vdb attack-techniques "$VULN_ID" -o json --disable-memory
+vulnesis vdb fixes "$VULN_ID" -V v2 -o json --disable-memory
+vulnesis vdb remediation plan "$VULN_ID" -V v2 -o json --disable-memory
 ```
 
 ## Stage 2: Decide active vs dormant
@@ -57,9 +57,9 @@ Render the IOCs + ATT&CK summary. Save STIX bundle to `.vulnetix/iocs/${VULN_ID}
 For each family in `derived.detection_stack` (skip absent families):
 
 ```bash
-vulnetix vdb snort-rules list --cve-id "$VULN_ID" --format rules > .vulnetix/detection/$VULN_ID/snort.rules
-vulnetix vdb yara-rules list --cve-id "$VULN_ID" --format rules > .vulnetix/detection/$VULN_ID/vuln.yar
-vulnetix vdb nuclei get "$VULN_ID" --format yaml > .vulnetix/detection/$VULN_ID/nuclei.yaml
+vulnesis vdb snort-rules list --cve-id "$VULN_ID" --format rules > .vulnetix/detection/$VULN_ID/snort.rules
+vulnesis vdb yara-rules list --cve-id "$VULN_ID" --format rules > .vulnetix/detection/$VULN_ID/vuln.yar
+vulnesis vdb nuclei get "$VULN_ID" --format yaml > .vulnetix/detection/$VULN_ID/nuclei.yaml
 ```
 
 ## Stage 5: Patch path
@@ -69,7 +69,7 @@ If a fix exists AND the package is in this repo:
 - Then `verify-fix $VULN_ID`
 
 If no fix:
-- Surface workarounds: `vulnetix vdb workarounds $VULN_ID -V v2 -o json`
+- Surface workarounds: `vulnesis vdb workarounds $VULN_ID -V v2 -o json`
 - Suggest detection-only mitigation
 
 ## Stage 6: VEX
@@ -77,7 +77,7 @@ If no fix:
 Append decision to memory and generate VEX:
 
 ```bash
-vulnetix triage --provider vulnetix --vex-format openvex -o json > .vulnetix/vex/${VULN_ID}.${TIMESTAMP}.vex.json
+vulnesis triage --provider vulnetix --vex-format openvex -o json > .vulnetix/vex/${VULN_ID}.${TIMESTAMP}.vex.json
 ```
 
 Optionally upload via `vex-publish --upload` (ask user).

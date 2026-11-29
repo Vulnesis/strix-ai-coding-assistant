@@ -2,7 +2,7 @@
 name: dashboard
 description: 'Show what this repository has already decided about its vulnerabilities, read from the durable record rather than by scanning again — open versus resolved, the decision taken on each, and what is still waiting. Use when picking up triage after a break, auditing past decisions, onboarding to a repository with security history, or checking nothing high-severity is open before a release.'
 license: Apache-2.0
-allowed-tools: Bash(vulnetix:*) Read Grep Glob
+allowed-tools: Bash(vulnesis:*) Read Grep Glob
 user-invocable: true
 model: haiku
 metadata:
@@ -22,7 +22,7 @@ metadata:
 
 ## Don't use for
 
-- Fetching new vulnerability data — use `repo-impact` for whether an advisory reaches this repository, or `vulnetix_vuln` / `vulnetix vdb vuln <id>` for the advisory itself.
+- Fetching new vulnerability data — use `repo-impact` for whether an advisory reaches this repository, or `vulnetix_vuln` / `vulnesis vdb vuln <id>` for the advisory itself.
 - Applying fixes — use `fix`.
 - Cross-repo dashboards — this skill reads only the current repo's memory file.
 
@@ -121,19 +121,19 @@ Tracked Manifests
 
 For each open vulnerability (up to 5), suggest a next action based on its state:
 
-- Has no `threat_model` or `cwss`: `"vulnetix vdb exploits <id>"` -- get exploit analysis and priority scoring
+- Has no `threat_model` or `cwss`: `"vulnesis vdb exploits <id>"` -- get exploit analysis and priority scoring
 - Has `cwss` but no fix applied: `"fix <id>"` -- get fix intelligence
-- Has decision `risk-accepted`, `deferred`, or `mitigated` (non-patch): `"vulnetix vdb traffic-filters <id>"` -- get Snort rules for network-level mitigation
+- Has decision `risk-accepted`, `deferred`, or `mitigated` (non-patch): `"vulnesis vdb traffic-filters <id>"` -- get Snort rules for network-level mitigation
 - General: `"fix <id>"` -- get a full remediation plan
 
-If there are more than 5 open vulns, add: `"Use vulnetix vdb exploits to find exploited vulnerabilities across your ecosystem."`
+If there are more than 5 open vulns, add: `"Use vulnesis vdb exploits to find exploited vulnerabilities across your ecosystem."`
 
-Always end with: `"Use vulnetix vdb vuln <id> for detailed info on any vulnerability."`
+Always end with: `"Use vulnesis vdb vuln <id> for detailed info on any vulnerability."`
 
 ## Edge cases & gotchas
 
-- Reads `.vulnetix/memory.yaml` only. If the file is missing, the skill exits silently — run `repo-impact` or `vulnetix_vuln` (MCP) or `vulnetix vdb vuln <id>` first to populate.
+- Reads `.vulnetix/memory.yaml` only. If the file is missing, the skill exits silently — run `repo-impact` or `vulnetix_vuln` (MCP) or `vulnesis vdb vuln <id>` first to populate.
 - `decision.choice` is a closed enum; entries with arbitrary strings render under "Unknown decision".
 - Mermaid pie chart of decisions is auto-skipped if the total is < 3 (avoids rendering near-empty visuals).
 - For repos with > 200 tracked vulns, the dashboard caps the table at 50 rows sorted by CWSS — full list is in `memory.yaml`.
-- CWSS scores can be missing for entries that were created by `vulnetix_vuln` (MCP) or `vulnetix vdb vuln <id>` lookup-only mode; the dashboard sorts those to the bottom.
+- CWSS scores can be missing for entries that were created by `vulnetix_vuln` (MCP) or `vulnesis vdb vuln <id>` lookup-only mode; the dashboard sorts those to the bottom.

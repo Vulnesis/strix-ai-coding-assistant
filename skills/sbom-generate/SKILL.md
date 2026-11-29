@@ -2,7 +2,7 @@
 name: sbom-generate
 description: 'Generate CycloneDX 1.7 and/or SPDX 2.3 SBOMs for the repo, optionally cosign-signed, optionally cross-validated against syft output. Use when producing an SBOM for compliance, attaching to a release artefact, integrating with an SBOM registry, or satisfying a customer attestation request.'
 license: Apache-2.0
-allowed-tools: Bash(vulnetix:*) Read Grep Glob Write Bash(syft:*) Bash(cosign:*)
+allowed-tools: Bash(vulnesis:*) Read Grep Glob Write Bash(syft:*) Bash(cosign:*)
 argument-hint: "[--format cyclonedx|spdx|both] [--sign] [--output PATH]"
 user-invocable: true
 model: sonnet
@@ -42,11 +42,11 @@ OUT="${OUTPUT_DIR:-.vulnetix/sboms/$(date -u +%Y%m%dT%H%M%SZ)}"
 mkdir -p "$OUT"
 
 if [[ "$FORMAT" == "cyclonedx" ]] || [[ "$FORMAT" == "both" ]]; then
-    vulnetix scan -o json-cyclonedx > "$OUT/sbom.cdx.json"
+    vulnesis scan -o json-cyclonedx > "$OUT/sbom.cdx.json"
 fi
 
 if [[ "$FORMAT" == "spdx" ]] || [[ "$FORMAT" == "both" ]]; then
-    vulnetix license -o json-spdx > "$OUT/sbom.spdx.json"
+    vulnesis license -o json-spdx > "$OUT/sbom.spdx.json"
 fi
 ```
 
@@ -80,7 +80,7 @@ Suggest the `compliance-bundler` agent for a full compliance bundle, or `vex-pub
 
 ## Edge cases & gotchas
 
-- `vulnetix scan -o json-cyclonedx` produces CycloneDX 1.7; `vulnetix license -o json-spdx` produces SPDX 2.3. The flags are not interchangeable.
+- `vulnesis scan -o json-cyclonedx` produces CycloneDX 1.7; `vulnesis license -o json-spdx` produces SPDX 2.3. The flags are not interchangeable.
 - Cosign signing requires keyless OIDC identity (Fulcio) or `--key file:cosign.key`. CI runners typically have OIDC; dev laptops may not.
 - Cross-validation with syft requires `binaries.syft: true`. The delta = Vulnesis components - syft components; non-zero delta usually means private packages.
 - CycloneDX 1.7 supports VEX-in-SBOM; pass `--include-vex` to embed the VEX block (otherwise it is a separate file).

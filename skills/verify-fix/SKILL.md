@@ -2,7 +2,7 @@
 name: verify-fix
 description: 'Post-fix verification — re-scan the repo, gate on `--exploits weaponized --severity high`, recheck the specific CVE against the new installed version, write the verdict to `.vulnetix/memory.yaml`. Use when confirming a fix landed, validating a version bump did not introduce regressions, or producing a clean-scan attestation for compliance.'
 license: Apache-2.0
-allowed-tools: Bash(vulnetix:*) Read Grep Glob Bash(git:*)
+allowed-tools: Bash(vulnesis:*) Read Grep Glob Bash(git:*)
 argument-hint: <vuln-id>
 user-invocable: true
 model: sonnet
@@ -23,7 +23,7 @@ metadata:
 
 ## Don't use for
 
-- Initial scanning — use `vulnetix scan` or `repo-impact`.
+- Initial scanning — use `vulnesis scan` or `repo-impact`.
 - Applying the fix — use `fix` first.
 - Multi-CVE upgrade verification — use `@dep-upgrade-orchestrator` agent.
 
@@ -49,7 +49,7 @@ If no recent change to the manifest, warn the user and proceed.
 ## Step 3: Run gated scan
 
 ```bash
-vulnetix scan \
+vulnesis scan \
   --evaluate-sca \
   --severity high \
   --exploits weaponized \
@@ -61,8 +61,8 @@ Capture exit code. Non-zero means a critical/high vuln with weaponized exploit s
 ## Step 4: Targeted recheck of the specific CVE
 
 ```bash
-vulnetix vdb fixes "$ARGUMENTS" -o json
-vulnetix vdb vuln "$ARGUMENTS" -o json
+vulnesis vdb fixes "$ARGUMENTS" -o json
+vulnesis vdb vuln "$ARGUMENTS" -o json
 ```
 
 Cross-check: does the *new* installed version fall outside the affected range?

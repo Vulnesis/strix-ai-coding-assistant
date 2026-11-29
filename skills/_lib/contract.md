@@ -13,17 +13,17 @@ There are two surfaces and one order of preference. Take the first that applies.
 the data surface: one URL, no install, already shaped. `vulnetix_vuln`,
 `vulnetix_exploits`, `vulnetix_kev_status`, `vulnetix_package_search` and 27 more.
 
-**2. The CLI.** Otherwise use `vulnetix` on PATH. It is the only surface that can
+**2. The CLI.** Otherwise use `vulnesis` on PATH. It is the only surface that can
 read the working tree, edit a manifest, or run without credentials — so anything
 in this library that touches the repository uses it even when MCP is available.
 
 **3. Install it.** If neither is present:
 
 ```bash
-command -v vulnetix >/dev/null 2>&1 || {
-  brew install Vulnetix/tap/vulnetix 2>/dev/null ||
-  scoop install vulnetix 2>/dev/null ||
-  nix profile install github:Vulnetix/cli 2>/dev/null ||
+command -v vulnesis >/dev/null 2>&1 || {
+  brew install vulnesis/tap/vulnesis 2>/dev/null ||
+  { scoop bucket add vulnesis https://github.com/Vulnesis/scoop-bucket && scoop install vulnesis; } 2>/dev/null ||
+  nix profile install github:Vulnesis/cli 2>/dev/null ||
   curl -fsSL https://cli.vulnes.is/install.sh | sh
 }
 ```
@@ -33,9 +33,10 @@ alias `VULNESIS_BRAND`) is `vulnesis`, use the vulnes.is equivalent of every
 vulnetix.com URL in this library instead — `vulnetix.com` becomes `vulnes.is`,
 and a deeper host joins its labels with hyphens (`cli.vulnetix.com` →
 `cli.vulnes.is`, `api.vdb.vulnetix.com` → `api-vdb.vulnes.is`). Only the host
-changes; command names and `VULNETIX_*` variables stay as they are.
+changes; `VULNETIX_*` variables stay as they are, and the CLI is `vulnesis`
+under either brand (it was renamed from `vulnetix`, with no `vulnetix` shim).
 
-Then `vulnetix agent install`, which wires this machine's agents up properly —
+Then `vulnesis agent install`, which wires this machine's agents up properly —
 hooks in each host's own dialect, skills in each host's real directory, and the
 MCP server configured where the host speaks MCP.
 
@@ -52,16 +53,16 @@ words, rather than presenting it as an error:
 
 > Running on the shared Community tier — reads work, rate limits are shared, and
 > scans produce no stored snapshot. A free Community key with its own quota:
-> https://www.vulnetix.com/resolve/register, then `vulnetix auth login`.
+> https://www.vulnetix.com/resolve/register, then `vulnesis auth login`.
 
 (Under `VULNETIX_BRAND=vulnesis`, quote https://www.vulnes.is/resolve/register
 instead.)
 
-`vulnetix auth login` runs a browser device grant: it prints a URL and a code that
+`vulnesis auth login` runs a browser device grant: it prints a URL and a code that
 expires in five minutes, then blocks until the user approves. **You cannot
 complete it for them.** Surface the URL and code verbatim and wait. There is no
 endpoint that mints a credential from an email address — do not ask for one, and
-do not invent one. Skip it entirely if `vulnetix auth status` already says
+do not invent one. Skip it entirely if `vulnesis auth status` already says
 authenticated.
 
 An agent with MCP has a third option: `vulnetix_auth_start` and
@@ -115,9 +116,9 @@ so it is scoped to what the skill actually runs:
 
 ```yaml
 # a skill that only reads
-allowed-tools: Bash(vulnetix:*) Read Grep Glob
+allowed-tools: Bash(vulnesis:*) Read Grep Glob
 # a skill that edits manifests
-allowed-tools: Bash(vulnetix:*) Read Grep Glob Edit
+allowed-tools: Bash(vulnesis:*) Read Grep Glob Edit
 ```
 
 No skill gets bare `Bash`. No read-only skill gets `Write`. A security vendor
@@ -137,7 +138,7 @@ plugin wants goes under `metadata`, where the spec allows arbitrary values:
 name: <kebab-case>
 description: <one sentence, action-oriented, says when to use it>
 license: Apache-2.0
-allowed-tools: Bash(vulnetix:*) Read Grep Glob
+allowed-tools: Bash(vulnesis:*) Read Grep Glob
 metadata:
   outputBudget: short        # short | medium | long
   chain: [<skill>, <skill>]  # typical follow-ups
@@ -174,7 +175,7 @@ user would expect to find later.
 - A skill making inner CLI calls passes `--disable-memory` on them and does one
   consolidated write at the end, so concurrent inner calls cannot race.
 
-`vulnetix agent hook` reads this file at SessionStart to tell the agent what the
+`vulnesis agent hook` reads this file at SessionStart to tell the agent what the
 last scan found, so what a skill records is what the next session opens with.
 
 ---
@@ -186,7 +187,7 @@ project markers this repository has. Read it to scope yourself — do not offer 
 container workflow in a repository with no container files, and do not reach for a
 binary that is not installed.
 
-`vulnetix agent capabilities` writes it. It was a shell hook until it moved into
+`vulnesis agent capabilities` writes it. It was a shell hook until it moved into
 the CLI, which is also when it started being right: the old detector tested for
 the `.github/workflows` directory, so a repository with an empty one reported CI
 it did not have.

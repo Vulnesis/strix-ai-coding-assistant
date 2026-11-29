@@ -7,7 +7,7 @@
       "expected_output": "A SARIF report written to .vulnetix/sast.<timestamp>.sarif covering files changed vs origin/main, rendered as a severity-grouped table.",
       "expectations": [
         "Determines scope as files changed since `git merge-base origin/main HEAD` when `--paths` is not provided",
-        "Runs `vulnetix sast --paths \"$PATHS\" -o json-sarif` and writes the report to `.vulnetix/sast.${TIMESTAMP}.sarif`",
+        "Runs `vulnesis sast --paths \"$PATHS\" -o json-sarif` and writes the report to `.vulnetix/sast.${TIMESTAMP}.sarif`",
         "Renders findings table with columns Severity | Rule | File:Line | Message | Source, grouped from critical → low",
         "Writes a `.vulnetix/sast/<branch>.summary.yaml` with finding counts so `pr-security-reviewer agent` can consume it",
         "Suggests `secure-code-write` when the same rule fires repeatedly"
@@ -18,7 +18,7 @@
       "prompt": "Did we just introduce an XXE pattern? Check rule VNX-XXE-001 against src/parsers/.",
       "expected_output": "A targeted SAST run scoped to src/parsers/ filtering on the VNX-XXE-001 rule, with file:line hits or a clean-pass message.",
       "expectations": [
-        "Passes `--rule-id VNX-XXE-001` through to the `vulnetix sast` invocation",
+        "Passes `--rule-id VNX-XXE-001` through to the `vulnesis sast` invocation",
         "Scopes the scan to `--paths src/parsers/` rather than the full branch diff",
         "Produces SARIF output and renders the table sorted by severity",
         "If no findings, returns a clean-pass message instead of an empty table",

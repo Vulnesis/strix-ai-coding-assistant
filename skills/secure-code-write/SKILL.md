@@ -2,7 +2,7 @@
 name: secure-code-write
 description: 'Proactive secure-coding coach scoped to the file or topic you are working on — surfaces relevant SAST rule IDs, CWE patterns, language-specific PASS/FAIL code snippets. Use when about to write auth, crypto, SQL, deserialization, file-handling, or template code; coaching juniors; pair-programming a security-sensitive change.'
 license: Apache-2.0
-allowed-tools: Bash(vulnetix:*) Read Grep Glob
+allowed-tools: Bash(vulnesis:*) Read Grep Glob
 argument-hint: "[<file-path>] | [<topic: auth|crypto|sql|xss|deser>]"
 user-invocable: true
 model: sonnet
@@ -42,13 +42,13 @@ If `$ARGUMENTS` is a topic keyword (auth, crypto, sql, xss, deser, file, templat
 ## Step 2: Pull rule digest
 
 ```bash
-vulnetix scan --list-default-rules -o json | jq '[.rules[] | select(.tags | contains([$topic]))]' --arg topic "$TOPIC"
+vulnesis scan --list-default-rules -o json | jq '[.rules[] | select(.tags | contains([$topic]))]' --arg topic "$TOPIC"
 ```
 
 Plus CWE intel:
 
 ```bash
-vulnetix vdb cwe list --keyword "$TOPIC" -V v2 -o json
+vulnesis vdb cwe list --keyword "$TOPIC" -V v2 -o json
 ```
 
 ## Step 3: Render coach
@@ -88,7 +88,7 @@ Coaching only.
 ## Edge cases & gotchas
 
 - Topic detection from file content uses keyword heuristics — be explicit (`--topic crypto`) if working with mixed-concern code.
-- Rule digest is `vulnetix scan --list-default-rules` filtered by tag; the rule set updates with the CLI release, not per-org policy.
+- Rule digest is `vulnesis scan --list-default-rules` filtered by tag; the rule set updates with the CLI release, not per-org policy.
 - PASS/FAIL snippets are language-tailored from `derived.primary_package_manager`. JVM-stack repos with both Java and Kotlin may get snippets in only one.
 - `vdb cwe <id> -V v2` returns CWE-specific defensive guidance — use it for educational follow-up, not as the rule source.
 - No memory writes — this is read-only coaching.

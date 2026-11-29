@@ -2,7 +2,7 @@
 name: vex-publish
 description: 'Generate OpenVEX / CycloneDX VEX attestations from `.vulnetix/memory.yaml` triage decisions, optionally sign with cosign, optionally upload to Vulnesis and post to a GitHub PR. Use when documenting triage decisions for supply-chain consumers, attaching VEX to a CycloneDX SBOM, or satisfying customer attestation requests.'
 license: Apache-2.0
-allowed-tools: Bash(vulnetix:*) Read Grep Glob Write Bash(cosign:*) Bash(gh:*)
+allowed-tools: Bash(vulnesis:*) Read Grep Glob Write Bash(cosign:*) Bash(gh:*)
 argument-hint: "[--format openvex|cyclonedx] [--upload]"
 user-invocable: true
 model: sonnet
@@ -22,7 +22,7 @@ metadata:
 
 ## Don't use for
 
-- Making the triage decisions — use `vulnetix_vuln` (MCP) or `vulnetix vdb vuln <id>`, `vulnetix_exploits` (MCP), `fix` first; this skill publishes existing decisions.
+- Making the triage decisions — use `vulnetix_vuln` (MCP) or `vulnesis vdb vuln <id>`, `vulnetix_exploits` (MCP), `fix` first; this skill publishes existing decisions.
 - Generating the SBOM itself — use `sbom-generate`.
 
 ## Conventions
@@ -46,7 +46,7 @@ Mapping (Vulnesis CLI uses the same):
 ## Step 3: Generate VEX
 
 ```bash
-vulnetix triage --provider vulnetix --vex-format ${FORMAT:-openvex} -o json > .vulnetix/vex/${TIMESTAMP}.vex.json
+vulnesis triage --provider vulnetix --vex-format ${FORMAT:-openvex} -o json > .vulnetix/vex/${TIMESTAMP}.vex.json
 ```
 
 Default format `openvex`. If user passes `--format cyclonedx`, the CLI emits CycloneDX VEX.
@@ -56,7 +56,7 @@ Default format `openvex`. If user passes `--format cyclonedx`, the CLI emits Cyc
 If user passed `--upload`:
 
 ```bash
-vulnetix upload --file .vulnetix/vex/${TIMESTAMP}.vex.json
+vulnesis upload --file .vulnetix/vex/${TIMESTAMP}.vex.json
 ```
 
 Otherwise, skip and report the local file path.

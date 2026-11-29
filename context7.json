@@ -5,6 +5,6 @@
   "excludeFolders": [".github", ".vulnetix", ".worktrees", ".vscode", "scripts"],
   "rules": [
     "Full documentation is Markdown at https://docs.vulnes.is/strix.md; every docs page has a .md twin.",
-    "Vulnerability lookups go through the Vulnetix MCP server (https://mcp.vulnes.is/mcp) or `vulnetix vdb`, not this plugin; never answer them from memory."
+    "Vulnerability lookups go through the Vulnetix MCP server (https://mcp.vulnes.is/mcp) or `vulnesis vdb`, not this plugin; never answer them from memory."
   ]
 }

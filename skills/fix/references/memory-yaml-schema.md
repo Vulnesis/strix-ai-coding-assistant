@@ -48,7 +48,7 @@ vulnerabilities:
     status: fixed                        # See VEX Status Mapping below
     justification: null                  # See VEX Justification Mapping below
     action_response: null                # See VEX Action Response Mapping below
-    threat_model:                        # Populated by vulnetix vdb exploits
+    threat_model:                        # Populated by vulnesis vdb exploits
       techniques: [T1190, T1059]         # MITRE ATT&CK IDs (internal only)
       tactics:                           # Developer-friendly descriptions (shown to user)
         - "Attackable from the internet"
@@ -59,7 +59,7 @@ vulnerabilities:
       user_interaction: none             # none | required
       reachability: direct               # direct | transitive | not-found | unknown
                                          # PRIMARY source (deterministic): the CLI's tree-sitter scan.
-                                         # `vulnetix vdb vuln <id> --reachability both` already runs by
+                                         # `vulnesis vdb vuln <id> --reachability both` already runs by
                                          # default; the shared jq filter exposes the result at
                                          # `.reachability` (queries_run, direct[], transitive[]).
                                          # Map: .direct non-empty → `direct`; .transitive non-empty (and
@@ -67,13 +67,13 @@ vulnerabilities:
                                          # and no skipped_* reason → `not-found`.
                                          # FALLBACK (only when .reachability is null, queries_run==0, or
                                          # a skipped_* reason is present): grep on `affectedRoutines`:
-                                         #   vulnetix vdb vuln <id> -o json \
+                                         #   vulnesis vdb vuln <id> -o json \
                                          # \
                                          #     | jq -r '.affectedRoutines[] | select(.kind=="function") | .name' \
                                          #     | xargs -I{} git grep -nE '\b{}\b' src/
                                          # routines list empty AND CLI inconclusive → `unknown`.
       exposure: public-facing            # public-facing | internal | local-only | unknown
-    cwss:                                # CWSS-derived priority (populated by vulnetix vdb exploits)
+    cwss:                                # CWSS-derived priority (populated by vulnesis vdb exploits)
       score: 87.5                        # 0-100 composite priority score
       priority: P1                       # P1 | P2 | P3 | P4
       factors:
@@ -82,7 +82,7 @@ vulnerabilities:
         exposure: 100                    # 0-100
         complexity: 90                   # 0-100
         repo_relevance: 70               # 0-100
-    pocs:                                # PoC sources (from vulnetix vdb exploits, never executed)
+    pocs:                                # PoC sources (from vulnesis vdb exploits, never executed)
       - url: "https://exploit-db.com/exploits/12345"
         source: exploitdb
         type: poc

@@ -7,7 +7,7 @@
       "expected_output": "Severity-grouped finding table by file:line with resource, issue, recommendation, plus a 2-3 line fix snippet for each high-severity finding; summary written under .vulnetix/iac/.",
       "expectations": [
         "Reads .vulnetix/capabilities.yaml and verifies derived.has_iac: true (or that --paths was supplied) before scanning",
-        "Runs `vulnetix iac --paths infra/terraform -o json > .vulnetix/iac.<timestamp>.json`",
+        "Runs `vulnesis iac --paths infra/terraform -o json > .vulnetix/iac.<timestamp>.json`",
         "Renders results as a markdown table with columns: Severity | File:Line | Resource | Issue | Recommendation, grouped by file",
         "Includes a 2-3 line fix code snippet for every high-severity finding (open SGs, public S3, IAM wildcards)",
         "If binaries.terraform or binaries.tofu is true, suggests running `terraform plan -no-color | head -200` for context but does NOT execute `terraform apply`",
@@ -19,7 +19,7 @@
       "prompt": "Audit just these two files for misconfig: `--paths k8s/prod-deployment.yaml ops/main.tf`. I want a compliance-friendly report.",
       "expected_output": "Static-only misconfig findings for the two explicit paths, no false claim of runtime evaluation, output grouped by file with recommendations.",
       "expectations": [
-        "Passes the explicit --paths through to `vulnetix iac --paths \"k8s/prod-deployment.yaml ops/main.tf\" -o json` instead of scanning the whole tree",
+        "Passes the explicit --paths through to `vulnesis iac --paths \"k8s/prod-deployment.yaml ops/main.tf\" -o json` instead of scanning the whole tree",
         "Detects k8s misconfigurations only on top-level YAML kinds matching common workload types (per edge-cases note)",
         "Calls out that detection is static — cannot evaluate runtime `var.environment == \"prod\"` interpolation, reports both branches",
         "Groups findings per file in the rendered markdown table and includes plaintext-secret / missing-tag / unpinned-provider checks where applicable",

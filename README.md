@@ -30,7 +30,7 @@ question has one answer instead of three competing descriptions of the same job.
 One command, for whichever agents you have:
 
 ```bash
-vulnetix agent install
+vulnesis agent install
 ```
 
 It detects the coding agents on your machine, writes each one's hook config in
@@ -41,7 +41,7 @@ safe and tells you nothing changed.
 No CLI yet:
 
 ```bash
-brew install Vulnesis/tap/vulnetix        # or scoop, nix, or:
+brew install vulnesis/tap/vulnesis        # or scoop, nix, or:
 curl -fsSL https://cli.vulnes.is/install.sh | sh
 ```
 
@@ -55,7 +55,7 @@ npx skills add Vulnesis/strix-ai-coding-assistant
 
 Both work because the canonical skills live at `skills/` in the repository root,
 which is the convention each of them looks for. They install **skills only**;
-hooks and MCP wiring still need `vulnetix agent install`.
+hooks and MCP wiring still need `vulnesis agent install`.
 
 Claude Code marketplace:
 
@@ -73,7 +73,7 @@ Claude Code marketplace:
 | `change-guard` | `git commit`, `git push` | Does the change about to be recorded carry a credential? |
 | `session-context` | session start, and each prompt | What did this repository's last scan find, and does the CVE you just named reach it? |
 
-All three are one command, `vulnetix agent hook`, reading the host's payload on
+All three are one command, `vulnesis agent hook`, reading the host's payload on
 stdin and writing the host's response on stdout. That is why they work on Codex
 and Claude Code alike, and why they run on native Windows, which the shell hooks
 they replaced never did.
@@ -127,7 +127,7 @@ A free Community key with its own quota:
 [vulnes.is/resolve/register](https://www.vulnes.is/resolve/register), then:
 
 ```bash
-vulnetix auth login
+vulnesis auth login
 ```
 
 That prints a URL and a code, and blocks until you approve in a browser. Sign-in
@@ -177,18 +177,18 @@ uninstalling it.
 ## Troubleshooting
 
 **The guard says nothing.** That is usually correct: it is silent when your
-policy is satisfied. To check it is wired at all: `vulnetix agent hosts` shows
+policy is satisfied. To check it is wired at all: `vulnesis agent hosts` shows
 what this CLI can configure and what it found.
 
 **Codex specifically.** Codex 0.153 added a trust gate, and an untrusted hook is
 skipped with no error and no output. Approve the hook when Codex prompts, or the
 guard stays silent.
 
-**Skills not appearing.** Run `vulnetix agent install` again; it reports each
+**Skills not appearing.** Run `vulnesis agent install` again; it reports each
 host's real skills directory. Note that Codex reads `~/.agents/skills`, not
 `~/.codex/skills`.
 
-**Which surface am I on?** `vulnetix auth status` says whether you are on
+**Which surface am I on?** `vulnesis auth status` says whether you are on
 Community or your own key.
 
 ## Privacy

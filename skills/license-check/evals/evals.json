@@ -6,11 +6,11 @@
       "prompt": "We're about to cut a 1.0 release of our MIT-licensed product — can you confirm no copyleft contaminants slipped into our deps?",
       "expected_output": "An SPDX SBOM written under .vulnetix/licenses/<timestamp>.spdx.json plus a markdown verdict table flagging any GPL/AGPL/LGPL packages against the permissive policy, with action recommendations.",
       "expectations": [
-        "Invokes `vulnetix license -o json-spdx` and writes output under .vulnetix/licenses/ with a timestamped filename",
+        "Invokes `vulnesis license -o json-spdx` and writes output under .vulnetix/licenses/ with a timestamped filename",
         "Applies the default permissive policy: flags GPL-*, AGPL-*, LGPL-* packages",
         "Renders a table with columns Package | Version | License | Policy verdict | Action",
         "Writes a summary file to .vulnetix/licenses/<timestamp>.summary.yaml with conflict counts",
-        "Does NOT recommend `vulnetix scan --sca` for license issues; mentions `compliance-bundler agent` as a chain follow-up"
+        "Does NOT recommend `vulnesis scan --sca` for license issues; mentions `compliance-bundler agent` as a chain follow-up"
       ]
     },
     {
@@ -18,10 +18,10 @@
       "prompt": "Run a strict license check — only MIT, Apache-2.0, BSD, ISC, MPL-2.0 are allowed in our codebase.",
       "expected_output": "License scan run under the strict policy, flagging every package whose license is not on the allowlist (including Unknown / non-SPDX strings), with replacement-package suggestions where possible.",
       "expectations": [
-        "Runs `vulnetix license -o json-spdx` to produce the SPDX SBOM",
+        "Runs `vulnesis license -o json-spdx` to produce the SPDX SBOM",
         "Uses strict policy: allowlist = MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, MPL-2.0; flags everything else",
         "Treats non-SPDX license strings (e.g. 'see LICENSE file') as 'Unknown' and flags them",
-        "For blocked licenses, consults `vulnetix vdb packages search <name> --license <permitted>` for replacements",
+        "For blocked licenses, consults `vulnesis vdb packages search <name> --license <permitted>` for replacements",
         "Notes that findings require legal review and are not auto-approved"
       ]
     },
@@ -30,7 +30,7 @@
       "prompt": "I need an OSS attribution document and license disclosure to send to a customer — generate it from our current dep tree.",
       "expected_output": "A per-package license table (transitive deps included) backed by an SPDX 2.3 SBOM written to .vulnetix/licenses/, with conflict highlighting and a bundle path that compliance-report can consume.",
       "expectations": [
-        "Generates SPDX 2.3 SBOM via `vulnetix license -o json-spdx`",
+        "Generates SPDX 2.3 SBOM via `vulnesis license -o json-spdx`",
         "Includes transitive dependencies by default (does not auto-add `--direct-only`)",
         "Honors `.vulnetix/license-policy.yaml` if present as a custom allowlist override",
         "If `--bundle` flag set, surfaces the output file path for `compliance-bundler agent` to pick up",

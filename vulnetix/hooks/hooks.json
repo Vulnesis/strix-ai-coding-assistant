@@ -5,12 +5,12 @@
     "This file used to be one of fourteen near-identical hooks.<agent>.json variants",
     "wiring fifteen bash scripts, and the scripts reimplemented in ~2,000 lines of",
     "shell what the CLI already does in Go: manifest parsing, install-command",
-    "matching, secret detection. `vulnetix agent hook` reads the host's payload on",
+    "matching, secret detection. `vulnesis agent hook` reads the host's payload on",
     "stdin and writes the host's response on stdout, so one command serves every",
     "agent, and it runs on native Windows, which the bash hooks never did.",
     "",
     "The other thirteen variants are gone because they are no longer hand-written:",
-    "`vulnetix agent install` detects the agents on a machine and writes each one's",
+    "`vulnesis agent install` detects the agents on a machine and writes each one's",
     "config in its own dialect. This file remains for Claude Code marketplace",
     "installs, where the plugin ships its own hooks.",
     "",
@@ -29,7 +29,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "vulnetix agent hook",
+            "command": "vulnesis agent hook",
             "timeout": 30
           }
         ]
@@ -40,7 +40,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "vulnetix agent hook",
+            "command": "vulnesis agent hook",
             "timeout": 30
           }
         ]
@@ -51,7 +51,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "vulnetix agent hook",
+            "command": "vulnesis agent hook",
             "timeout": 30
           }
         ]

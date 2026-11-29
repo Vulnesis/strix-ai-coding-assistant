@@ -7,7 +7,7 @@
       "expected_output": "A CycloneDX 1.7 SBOM written to a timestamped directory under .vulnetix/sboms/, with component and dependency counts surfaced.",
       "expectations": [
         "Creates output directory `.vulnetix/sboms/$(date -u +%Y%m%dT%H%M%SZ)/`",
-        "Runs `vulnetix scan -o json-cyclonedx > $OUT/sbom.cdx.json`",
+        "Runs `vulnesis scan -o json-cyclonedx > $OUT/sbom.cdx.json`",
         "Produces CycloneDX 1.7 (not 1.4/1.5/1.6) and reports it in the render block",
         "Surfaces component count and dependency count in the output summary",
         "Suggests `compliance-bundler agent` or `vex-publish` as chained follow-ups"
@@ -18,7 +18,7 @@
       "prompt": "Produce both CycloneDX and SPDX SBOMs, sign them with cosign, and cross-validate against syft.",
       "expected_output": "Two SBOMs (sbom.cdx.json + sbom.spdx.json) in a timestamped directory, with a cosign signature bundle and a syft cross-validation delta surfaced.",
       "expectations": [
-        "Generates `sbom.cdx.json` via `vulnetix scan -o json-cyclonedx` AND `sbom.spdx.json` via `vulnetix license -o json-spdx`",
+        "Generates `sbom.cdx.json` via `vulnesis scan -o json-cyclonedx` AND `sbom.spdx.json` via `vulnesis license -o json-spdx`",
         "Reads `.vulnetix/capabilities.yaml`; if `binaries.cosign: true`, runs `cosign sign-blob --yes ... --bundle $OUT/sbom.cdx.json.sig.bundle`",
         "If `binaries.cosign: false`, surfaces an install hint and skips signing rather than failing silently",
         "If `binaries.syft: true`, runs `syft \"$(pwd)\" -o cyclonedx-json > $OUT/sbom.syft.cdx.json` and reports the component-count delta vs Vulnetix",
@@ -34,7 +34,7 @@
         "Writes the output under `.vulnetix/sboms/<ISO8601>/sbom.cdx.json`",
         "Checks `components.length` before declaring success — warns if the repo has no manifests and the SBOM only contains application metadata",
         "Renders the final summary block listing CycloneDX path, SPDX path (or skipped), Signature path (or none), and Cross-validation status",
-        "Does NOT confuse `vulnetix scan -o json-cyclonedx` (CycloneDX 1.7) with `vulnetix license -o json-spdx` (SPDX 2.3) — uses each flag for its specific format"
+        "Does NOT confuse `vulnesis scan -o json-cyclonedx` (CycloneDX 1.7) with `vulnesis license -o json-spdx` (SPDX 2.3) — uses each flag for its specific format"
       ]
     }
   ]

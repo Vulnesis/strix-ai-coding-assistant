@@ -2,7 +2,7 @@
 name: typosquat-check
 description: 'Typosquat and malicious-package detection across installed dependencies (or a single prospective addition) — cross-checks AI-malware family intelligence, package-name similarity to known popular packages, low maintainer-health signals. Use when auditing a freshly-onboarded repo, vetting a single suspicious package, gating CI on supply-chain risk, or investigating an incident.'
 license: Apache-2.0
-allowed-tools: Bash(vulnetix:*) Read Grep Glob
+allowed-tools: Bash(vulnesis:*) Read Grep Glob
 argument-hint: "[<package-name>] | [--installed]"
 user-invocable: true
 model: sonnet
@@ -23,7 +23,7 @@ metadata:
 
 ## Don't use for
 
-- CVE-based vulnerability scanning — use `vulnetix scan --sca`.
+- CVE-based vulnerability scanning — use `vulnesis scan --sca`.
 - Generic package risk before adding — use `dependency-choice`.
 - Detecting compromised packages via runtime behaviour — Strix is static-only.
 
@@ -39,9 +39,9 @@ Follows `skills/_lib/contract.md`. In short: use the `vulnetix_*` MCP tools when
 ## Step 2: Run gated scan + AI-malware lookup
 
 ```bash
-vulnetix scan --block-malware -o json
-vulnetix vdb ai-malware list -o json
-vulnetix vdb packages search "$PACKAGE" --ecosystem "$ECO" -o json   # for similarity hits
+vulnesis scan --block-malware -o json
+vulnesis vdb ai-malware list -o json
+vulnesis vdb packages search "$PACKAGE" --ecosystem "$ECO" -o json   # for similarity hits
 ```
 
 The `packages search` response includes typosquat-similarity scores against well-known package names.

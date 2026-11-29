@@ -41,12 +41,12 @@ Group changed files by category: source-code, manifest, Dockerfile/Containerfile
 Launch only the scanners with relevant changed files:
 
 ```bash
-[ has_source_changes ]    && vulnetix scan --evaluate-sast --paths "$SRC_PATHS" -o json-sarif > .vulnetix/review/sast.sarif &
-[ has_manifest_changes ]  && vulnetix scan --evaluate-sca --paths "$MANIFEST_PATHS" -o json > .vulnetix/review/sca.json &
-[ true ]                  && vulnetix scan --evaluate-secrets --paths "$ALL_PATHS" -o json > .vulnetix/review/secrets.json &
-[ has_container_changes ] && vulnetix containers --paths "$DOCKER_PATHS" -o json > .vulnetix/review/containers.json &
-[ has_iac_changes ]       && vulnetix iac --paths "$IAC_PATHS" -o json > .vulnetix/review/iac.json &
-[ has_manifest_changes ]  && vulnetix license -o json-spdx > .vulnetix/review/licenses.json &
+[ has_source_changes ]    && vulnesis scan --evaluate-sast --paths "$SRC_PATHS" -o json-sarif > .vulnetix/review/sast.sarif &
+[ has_manifest_changes ]  && vulnesis scan --evaluate-sca --paths "$MANIFEST_PATHS" -o json > .vulnetix/review/sca.json &
+[ true ]                  && vulnesis scan --evaluate-secrets --paths "$ALL_PATHS" -o json > .vulnetix/review/secrets.json &
+[ has_container_changes ] && vulnesis containers --paths "$DOCKER_PATHS" -o json > .vulnetix/review/containers.json &
+[ has_iac_changes ]       && vulnesis iac --paths "$IAC_PATHS" -o json > .vulnetix/review/iac.json &
+[ has_manifest_changes ]  && vulnesis license -o json-spdx > .vulnetix/review/licenses.json &
 wait
 ```
 
