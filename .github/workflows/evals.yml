@@ -64,7 +64,7 @@ jobs:
       # not contain — the drift that made the previous corpus dormant.
       - name: Validate the corpus
         env:
-          VULNETIX_FIXTURE: ${{ github.workspace }}/.fixture-repo
+          VULNESIS_FIXTURE: ${{ github.workspace }}/.fixture-repo
         run: node scripts/eval.mjs
 
       # Seeded property tests for the helpers the gate relies on: stream
@@ -125,11 +125,9 @@ jobs:
       - name: Run the evals
         if: steps.gate.outputs.skip != 'true'
         env:
-          VULNETIX_FIXTURE: ${{ github.workspace }}/.fixture-repo
+          VULNESIS_FIXTURE: ${{ github.workspace }}/.fixture-repo
           VULNESIS_API_KEY: ${{ secrets.VULNESIS_API_KEY }}
-          VULNETIX_API_KEY: ${{ secrets.VULNESIS_API_KEY }}
           VULNESIS_ORG_ID: ${{ secrets.VULNESIS_ORG_ID }}
-          VULNETIX_ORG_ID: ${{ secrets.VULNESIS_ORG_ID }}
         run: |
           if [ -n "${{ inputs.agents }}" ]; then
             node scripts/eval.mjs --agents="${{ inputs.agents }}"
@@ -142,7 +140,7 @@ jobs:
       - name: Record the demos
         if: steps.gate.outputs.skip != 'true'
         env:
-          VULNETIX_FIXTURE: ${{ github.workspace }}/.fixture-repo
+          VULNESIS_FIXTURE: ${{ github.workspace }}/.fixture-repo
         run: node scripts/record-demos.mjs
 
       - uses: actions/upload-artifact@v7.0.2
