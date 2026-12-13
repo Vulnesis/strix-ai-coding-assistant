@@ -1,8 +1,7 @@
 # Development files
 .verification-report.txt
 
-# Local Vulnetix plugin state (auto-created by hooks)
-.vulnetix/
+# Local Vulnesis plugin state (auto-created by hooks)
 
 # CLI quirk: a few subcommands write to a literal file named "json"
 # when invoked as `-o json` (they treat -o as filename). Don't commit it.
