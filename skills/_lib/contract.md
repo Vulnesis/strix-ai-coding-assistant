@@ -28,8 +28,8 @@ command -v vulnesis >/dev/null 2>&1 || {
 }
 ```
 
-**Brand.** Vulnetix (vulnetix.com) is the default. If `VULNETIX_BRAND` (or its
-alias `VULNESIS_BRAND`) is `vulnesis`, use the vulnes.is equivalent of every
+**Brand.** Vulnetix (vulnetix.com) is the default. If `VULNESIS_BRAND` is
+`vulnesis`, use the vulnes.is equivalent of every
 vulnetix.com URL in this library instead — `vulnetix.com` becomes `vulnes.is`,
 and a deeper host joins its labels with hyphens (`cli.vulnetix.com` →
 `cli.vulnes.is`, `api.vdb.vulnetix.com` → `api-vdb.vulnes.is`). Only the host
@@ -55,7 +55,7 @@ words, rather than presenting it as an error:
 > scans produce no stored snapshot. A free Community key with its own quota:
 > https://www.vulnetix.com/resolve/register, then `vulnesis auth login`.
 
-(Under `VULNETIX_BRAND=vulnesis`, quote https://www.vulnes.is/resolve/register
+(Under `VULNESIS_BRAND=vulnesis`, quote https://www.vulnes.is/resolve/register
 instead.)
 
 `vulnesis auth login` runs a browser device grant: it prints a URL and a code that
