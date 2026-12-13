@@ -1,0 +1,82 @@
+version: "1"
+suppressions:
+  - uuid: f5a53b69-14c4-46ad-9b25-4ff57bf30a17
+    rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/tea-release@v0.2.5
+    category: license
+    type: risk_accepted
+    reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with what this repo ships
+    created_at: 1797129660
+    is_active: true
+    origin: cli
+  - uuid: dcf47b1b-796a-481b-b62f-58a872b1c864
+    rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/gha-upload@v0.2.5
+    category: license
+    type: risk_accepted
+    reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with what this repo ships
+    created_at: 1797129660
+    is_active: true
+    origin: cli
+  - uuid: 642d9b64-8eb8-4f7c-b219-e790109ff2c2
+    rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/analyze@v0.2.5
+    category: license
+    type: risk_accepted
+    reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with what this repo ships
+    created_at: 1797129660
+    is_active: true
+    origin: cli
+  - uuid: 6a4701eb-0c5d-4f15-a4a1-747d5da6fb54
+    rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/aibom@v0.2.5
+    category: license
+    type: risk_accepted
+    reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with what this repo ships
+    created_at: 1797129660
+    is_active: true
+    origin: cli
+  - uuid: ce5aa817-24e2-4188-a0f8-511a7698da1d
+    rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/cbom@v0.2.5
+    category: license
+    type: risk_accepted
+    reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with what this repo ships
+    created_at: 1797129660
+    is_active: true
+    origin: cli
+  - uuid: 33aa5389-f059-49e3-8671-9b171bc7b159
+    rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/license@v0.2.5
+    category: license
+    type: risk_accepted
+    reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with what this repo ships
+    created_at: 1797129661
+    is_active: true
+    origin: cli
+  - uuid: 18bb595e-1221-4242-acea-8e3c2ec91cec
+    rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/sast@v0.2.5
+    category: license
+    type: risk_accepted
+    reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with what this repo ships
+    created_at: 1797129661
+    is_active: true
+    origin: cli
+  - uuid: df3b32fe-0063-4ec4-9084-dfe9b63c2b0d
+    rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/secrets@v0.2.5
+    category: license
+    type: risk_accepted
+    reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with what this repo ships
+    created_at: 1797129661
+    is_active: true
+    origin: cli
+  - uuid: 2e6a9d85-9237-48ba-b8ac-bfd875bce19a
+    rule_id: LICENSE:unknown-license:npm:stylelint@
+    category: license
+    type: risk_accepted
+    reason: 'Resolved by hand: MIT (npm registry license field). Installed unpinned by the generated vulnesis-scanners.yml stylelint job for CI only, so no version is recorded'
+    created_at: 1797129661
+    is_active: true
+    origin: cli
+  - uuid: 30350b14-9461-474f-8156-86a996b2cca3
+    rule_id: LICENSE:unknown-license:npm:stylelint-sarif-formatter@
+    category: license
+    type: risk_accepted
+    reason: 'Resolved by hand: MIT (npm registry license field). Installed unpinned by the generated vulnesis-scanners.yml stylelint job for CI only, so no version is recorded'
+    created_at: 1797129661
+    is_active: true
+    origin: cli

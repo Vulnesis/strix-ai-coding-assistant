@@ -29,3 +29,4 @@ recordings/
 terraform/
 .vulnesis/*
 !.vulnesis/workflow.yaml
+!.vulnesis/memory.yaml
