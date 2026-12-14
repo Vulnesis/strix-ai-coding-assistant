@@ -35,7 +35,7 @@ Pulls IDS/IPS, malware-detection, and active-scan content for a CVE. Capability-
 
 ## Step 1: Load capabilities
 
-Read `.vulnetix/capabilities.yaml`. Capture `derived.detection_stack`. If empty, prompt:
+Read `.vulnesis/capabilities.yaml`. Capture `derived.detection_stack`. If empty, prompt:
 
 ```
 No detection tooling found (snort, suricata, yara, nuclei, semgrep). I can still fetch the raw rules — proceed?
@@ -63,7 +63,7 @@ Skip families absent from `detection_stack` to avoid wasted API calls.
 
 ## Step 3: Save rule files (raw form)
 
-Write rule content to `.vulnetix/detection/<VULN_ID>/`:
+Write rule content to `.vulnesis/detection/<VULN_ID>/`:
 - `snort.rules` (concat of all Snort rule bodies)
 - `suricata.rules` (if family present)
 - `vuln.yar` (concat of YARA rules)
@@ -72,9 +72,9 @@ Write rule content to `.vulnetix/detection/<VULN_ID>/`:
 Use `--format rules` / `--format yaml` against the same subcommand:
 
 ```bash
-vulnesis vdb snort-rules list --cve-id "$ARGUMENTS" --format rules > .vulnetix/detection/$ARGUMENTS/snort.rules
-vulnesis vdb yara-rules list --cve-id "$ARGUMENTS" --format rules > .vulnetix/detection/$ARGUMENTS/vuln.yar
-vulnesis vdb nuclei get "$ARGUMENTS" --format yaml > .vulnetix/detection/$ARGUMENTS/nuclei.yaml
+vulnesis vdb snort-rules list --cve-id "$ARGUMENTS" --format rules > .vulnesis/detection/$ARGUMENTS/snort.rules
+vulnesis vdb yara-rules list --cve-id "$ARGUMENTS" --format rules > .vulnesis/detection/$ARGUMENTS/vuln.yar
+vulnesis vdb nuclei get "$ARGUMENTS" --format yaml > .vulnesis/detection/$ARGUMENTS/nuclei.yaml
 ```
 
 ## Step 4: Render report
@@ -85,7 +85,7 @@ For each family, list:
 - A copy-pasteable invocation hint based on installed binaries:
   - `snort -c snort.conf -A console` (only if `binaries.snort: true`)
   - `yara vuln.yar /path/to/scan` (only if `binaries.yara: true`)
-  - `nuclei -t .vulnetix/detection/$ARGUMENTS/nuclei.yaml -u <target>` (only if `binaries.nuclei: true`)
+  - `nuclei -t .vulnesis/detection/$ARGUMENTS/nuclei.yaml -u <target>` (only if `binaries.nuclei: true`)
 
 ## Step 5: Memory update
 

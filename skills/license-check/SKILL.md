@@ -32,7 +32,7 @@ Follows `skills/_lib/contract.md`. In short: use the `vulnetix_*` MCP tools when
 ## Step 1: Run license analysis
 
 ```bash
-vulnesis license -o json-spdx > .vulnetix/licenses.${TIMESTAMP}.spdx.json
+vulnesis license -o json-spdx > .vulnesis/licenses.${TIMESTAMP}.spdx.json
 ```
 
 ## Step 2: Apply policy
@@ -42,7 +42,7 @@ Default policy:
 - **copyleft-aware**: flag AGPL-* and SSPL-1.0
 - **strict**: flag any non-allowlisted license; allowlist = MIT, Apache-2.0, BSD-2/3-Clause, ISC, MPL-2.0
 
-User can override via `--policy`. Accept user-supplied allowlist via `.vulnetix/license-policy.yaml` if present.
+User can override via `--policy`. Accept user-supplied allowlist via `.vulnesis/license-policy.yaml` if present.
 
 ## Step 3: Render
 
@@ -58,12 +58,12 @@ If `--bundle` flag provided, also output the file path so the `compliance-bundle
 
 ## Memory update
 
-`.vulnetix/licenses/<timestamp>.summary.yaml` with conflict counts.
+`.vulnesis/licenses/<timestamp>.summary.yaml` with conflict counts.
 
 ## Edge cases & gotchas
 
 - `--policy permissive` flags GPL-* / AGPL-* / LGPL-* against an MIT/Apache codebase; `--policy strict` allowlists only MIT, Apache-2.0, BSD-2/3-Clause, ISC, MPL-2.0.
-- Custom allowlist via `.vulnetix/license-policy.yaml` overrides the built-in policy.
+- Custom allowlist via `.vulnesis/license-policy.yaml` overrides the built-in policy.
 - License detection uses package metadata; dual-licensed packages (MIT OR Apache-2.0) are reported as the FIRST license unless the policy file says otherwise.
 - SPDX expression parsing handles common patterns (MIT, Apache-2.0, BSD-3-Clause) but not custom non-SPDX strings like "see LICENSE file" — those flag as "Unknown".
 - Transitive deps are included by default; pass `--direct-only` to scope to top-level packages.

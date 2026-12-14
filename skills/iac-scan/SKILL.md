@@ -33,12 +33,12 @@ Follows `skills/_lib/contract.md`. In short: use the `vulnetix_*` MCP tools when
 
 ## Step 1: Load capabilities
 
-Read `.vulnetix/capabilities.yaml`. Confirm `derived.has_iac: true` or `--paths` provided. Otherwise abort.
+Read `.vulnesis/capabilities.yaml`. Confirm `derived.has_iac: true` or `--paths` provided. Otherwise abort.
 
 ## Step 2: Run scan
 
 ```bash
-vulnesis iac --paths "$PATHS" -o json > .vulnetix/iac.${TIMESTAMP}.json
+vulnesis iac --paths "$PATHS" -o json > .vulnesis/iac.${TIMESTAMP}.json
 ```
 
 Captures: open security groups, missing encryption, public S3/GCS, IAM wildcards, unpinned providers, secrets in plaintext, missing tags, unencrypted state backends.
@@ -61,7 +61,7 @@ Don't run `terraform apply` from the skill.
 
 ## Memory update
 
-`.vulnetix/iac/<timestamp>.summary.yaml` with finding counts.
+`.vulnesis/iac/<timestamp>.summary.yaml` with finding counts.
 
 ## Edge cases & gotchas
 

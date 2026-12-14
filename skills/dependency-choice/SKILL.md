@@ -130,7 +130,7 @@ question was not worth making.
 
 ## Step 5: Record it
 
-Once a choice is made, append a `history` event to `.vulnetix/memory.yaml` with
+Once a choice is made, append a `history` event to `.vulnesis/memory.yaml` with
 the package chosen and the reason. Six months later the question "why are we on
 this?" has an answer, and `dashboard` can surface it.
 

@@ -2,7 +2,7 @@
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "Strix (Vulnetix for coding agents)",
   "description": "Vulnetix agent plugin: hooks that check dependencies, commits and sessions against your policy, and skills for scanning, fixing and triaging vulnerabilities in your working tree.",
-  "excludeFolders": [".github", ".vulnetix", ".worktrees", ".vscode", "scripts"],
+  "excludeFolders": [".github", ".vulnesis", ".worktrees", ".vscode", "scripts"],
   "rules": [
     "Full documentation is Markdown at https://docs.vulnes.is/strix.md; every docs page has a .md twin.",
     "Vulnerability lookups go through the Vulnetix MCP server (https://mcp.vulnes.is/mcp) or `vulnesis vdb`, not this plugin; never answer them from memory."

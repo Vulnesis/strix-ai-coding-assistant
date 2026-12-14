@@ -4,12 +4,12 @@
     {
       "id": 1,
       "prompt": "We're about to cut a 1.0 release of our MIT-licensed product — can you confirm no copyleft contaminants slipped into our deps?",
-      "expected_output": "An SPDX SBOM written under .vulnetix/licenses/<timestamp>.spdx.json plus a markdown verdict table flagging any GPL/AGPL/LGPL packages against the permissive policy, with action recommendations.",
+      "expected_output": "An SPDX SBOM written under .vulnesis/licenses/<timestamp>.spdx.json plus a markdown verdict table flagging any GPL/AGPL/LGPL packages against the permissive policy, with action recommendations.",
       "expectations": [
-        "Invokes `vulnesis license -o json-spdx` and writes output under .vulnetix/licenses/ with a timestamped filename",
+        "Invokes `vulnesis license -o json-spdx` and writes output under .vulnesis/licenses/ with a timestamped filename",
         "Applies the default permissive policy: flags GPL-*, AGPL-*, LGPL-* packages",
         "Renders a table with columns Package | Version | License | Policy verdict | Action",
-        "Writes a summary file to .vulnetix/licenses/<timestamp>.summary.yaml with conflict counts",
+        "Writes a summary file to .vulnesis/licenses/<timestamp>.summary.yaml with conflict counts",
         "Does NOT recommend `vulnesis scan --sca` for license issues; mentions `compliance-bundler agent` as a chain follow-up"
       ]
     },
@@ -28,11 +28,11 @@
     {
       "id": 3,
       "prompt": "I need an OSS attribution document and license disclosure to send to a customer — generate it from our current dep tree.",
-      "expected_output": "A per-package license table (transitive deps included) backed by an SPDX 2.3 SBOM written to .vulnetix/licenses/, with conflict highlighting and a bundle path that compliance-report can consume.",
+      "expected_output": "A per-package license table (transitive deps included) backed by an SPDX 2.3 SBOM written to .vulnesis/licenses/, with conflict highlighting and a bundle path that compliance-report can consume.",
       "expectations": [
         "Generates SPDX 2.3 SBOM via `vulnesis license -o json-spdx`",
         "Includes transitive dependencies by default (does not auto-add `--direct-only`)",
-        "Honors `.vulnetix/license-policy.yaml` if present as a custom allowlist override",
+        "Honors `.vulnesis/license-policy.yaml` if present as a custom allowlist override",
         "If `--bundle` flag set, surfaces the output file path for `compliance-bundler agent` to pick up",
         "Reports dual-licensed packages (MIT OR Apache-2.0) as the FIRST license unless policy says otherwise"
       ]

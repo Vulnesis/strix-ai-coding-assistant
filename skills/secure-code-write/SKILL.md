@@ -35,7 +35,7 @@ A coach, not a scanner. Use this when about to author auth, crypto, SQL, deseria
 
 ## Step 1: Load capabilities + decide topic
 
-Read `.vulnetix/capabilities.yaml`. Determine language from `derived.primary_package_manager` or the file extension of `$ARGUMENTS`.
+Read `.vulnesis/capabilities.yaml`. Determine language from `derived.primary_package_manager` or the file extension of `$ARGUMENTS`.
 
 If `$ARGUMENTS` is a topic keyword (auth, crypto, sql, xss, deser, file, template), use it directly. Else infer from file content (Read the file, look for keywords).
 

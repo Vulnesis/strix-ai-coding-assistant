@@ -32,7 +32,7 @@ Follows `skills/_lib/contract.md`. In short: use the `vulnetix_*` MCP tools when
 
 ## Step 1: Load capabilities
 
-Read `.vulnetix/capabilities.yaml`. Use `derived.primary_package_manager` and `repo.dockerfile` to decide which surfaces to scan.
+Read `.vulnesis/capabilities.yaml`. Use `derived.primary_package_manager` and `repo.dockerfile` to decide which surfaces to scan.
 
 ## Step 2: Run gated scan
 

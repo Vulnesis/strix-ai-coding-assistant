@@ -1,6 +1,6 @@
 ---
 name: vex-publish
-description: 'Generate OpenVEX / CycloneDX VEX attestations from `.vulnetix/memory.yaml` triage decisions, optionally sign with cosign, optionally upload to Vulnesis and post to a GitHub PR. Use when documenting triage decisions for supply-chain consumers, attaching VEX to a CycloneDX SBOM, or satisfying customer attestation requests.'
+description: 'Generate OpenVEX / CycloneDX VEX attestations from `.vulnesis/memory.yaml` triage decisions, optionally sign with cosign, optionally upload to Vulnesis and post to a GitHub PR. Use when documenting triage decisions for supply-chain consumers, attaching VEX to a CycloneDX SBOM, or satisfying customer attestation requests.'
 license: Apache-2.0
 allowed-tools: Bash(vulnesis:*) Read Grep Glob Write Bash(cosign:*) Bash(gh:*)
 argument-hint: "[--format openvex|cyclonedx] [--upload]"
@@ -29,11 +29,11 @@ metadata:
 
 Follows `skills/_lib/contract.md`. In short: use the `vulnetix_*` MCP tools when the agent has them and the CLI otherwise — both shape their own output, so there is no jq step any more. Independent calls go out as concurrent Bash tool calls in one message. One trailing suggestion, not a playbook. See the contract for surface selection, output style and memory writes.
 
-Turns the decisions captured in `.vulnetix/memory.yaml` into a signed/uploadable VEX document.
+Turns the decisions captured in `.vulnesis/memory.yaml` into a signed/uploadable VEX document.
 
 ## Step 1: Load memory
 
-Read `.vulnetix/memory.yaml`. Collect every entry with a non-default `decision.choice` (i.e. anything that isn't `investigating`).
+Read `.vulnesis/memory.yaml`. Collect every entry with a non-default `decision.choice` (i.e. anything that isn't `investigating`).
 
 ## Step 2: Map decisions → VEX status
 
@@ -46,7 +46,7 @@ Mapping (Vulnesis CLI uses the same):
 ## Step 3: Generate VEX
 
 ```bash
-vulnesis triage --provider vulnetix --vex-format ${FORMAT:-openvex} -o json > .vulnetix/vex/${TIMESTAMP}.vex.json
+vulnesis triage --provider vulnetix --vex-format ${FORMAT:-openvex} -o json > .vulnesis/vex/${TIMESTAMP}.vex.json
 ```
 
 Default format `openvex`. If user passes `--format cyclonedx`, the CLI emits CycloneDX VEX.
@@ -56,7 +56,7 @@ Default format `openvex`. If user passes `--format cyclonedx`, the CLI emits Cyc
 If user passed `--upload`:
 
 ```bash
-vulnesis upload --file .vulnetix/vex/${TIMESTAMP}.vex.json
+vulnesis upload --file .vulnesis/vex/${TIMESTAMP}.vex.json
 ```
 
 Otherwise, skip and report the local file path.
@@ -66,7 +66,7 @@ Otherwise, skip and report the local file path.
 If `binaries.gh: true` and we're inside a PR (env `GITHUB_REF` or `gh pr view --json number`):
 
 ```bash
-gh pr comment "$PR_NUMBER" --body-file .vulnetix/vex/${TIMESTAMP}.vex.summary.md
+gh pr comment "$PR_NUMBER" --body-file .vulnesis/vex/${TIMESTAMP}.vex.summary.md
 ```
 
 Where the summary file is a short Markdown rendering of the VEX (auto-generated from the JSON).
@@ -79,7 +79,7 @@ VEX statements: N
 - fixed: N
 - affected (with mitigations): N
 - under_investigation: N
-File: .vulnetix/vex/<timestamp>.vex.json
+File: .vulnesis/vex/<timestamp>.vex.json
 Uploaded: <yes|no>
 PR comment: <yes|no>
 ```

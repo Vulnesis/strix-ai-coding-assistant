@@ -1,6 +1,6 @@
 ---
 name: verify-fix
-description: 'Post-fix verification — re-scan the repo, gate on `--exploits weaponized --severity high`, recheck the specific CVE against the new installed version, write the verdict to `.vulnetix/memory.yaml`. Use when confirming a fix landed, validating a version bump did not introduce regressions, or producing a clean-scan attestation for compliance.'
+description: 'Post-fix verification — re-scan the repo, gate on `--exploits weaponized --severity high`, recheck the specific CVE against the new installed version, write the verdict to `.vulnesis/memory.yaml`. Use when confirming a fix landed, validating a version bump did not introduce regressions, or producing a clean-scan attestation for compliance.'
 license: Apache-2.0
 allowed-tools: Bash(vulnesis:*) Read Grep Glob Bash(git:*)
 argument-hint: <vuln-id>
@@ -35,7 +35,7 @@ Run after `fix` (or any manual remediation) to confirm the vulnerability is gone
 
 ## Step 1: Load capabilities + memory
 
-Read `.vulnetix/capabilities.yaml` and `.vulnetix/memory.yaml`. Find the entry for `$ARGUMENTS`. Capture: package, fixed_version, manifest path.
+Read `.vulnesis/capabilities.yaml` and `.vulnesis/memory.yaml`. Find the entry for `$ARGUMENTS`. Capture: package, fixed_version, manifest path.
 
 ## Step 2: Pre-flight
 

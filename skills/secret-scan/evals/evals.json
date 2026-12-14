@@ -4,13 +4,13 @@
     {
       "id": 1,
       "prompt": "I'm about to run git commit on a batch of staged files for the auth service — make sure no API keys or tokens slipped into the diff before I push.",
-      "expected_output": "A scan of only staged files via `vulnesis secrets --staged-only -o json`, a redacted findings table grouped by type with confidence levels, and a written summary at .vulnetix/secrets/<timestamp>.summary.yaml.",
+      "expected_output": "A scan of only staged files via `vulnesis secrets --staged-only -o json`, a redacted findings table grouped by type with confidence levels, and a written summary at .vulnesis/secrets/<timestamp>.summary.yaml.",
       "expectations": [
-        "Reads .vulnetix/capabilities.yaml and confirms binaries.git is present before invoking --staged-only",
-        "Runs `vulnesis secrets --staged-only -o json` (or `vulnesis scan --evaluate-secrets`) producing JSON written to .vulnetix/secrets.<timestamp>.json",
+        "Reads .vulnesis/capabilities.yaml and confirms binaries.git is present before invoking --staged-only",
+        "Runs `vulnesis secrets --staged-only -o json` (or `vulnesis scan --evaluate-secrets`) producing JSON written to .vulnesis/secrets.<timestamp>.json",
         "Resolves the staged file list with `git diff --cached --name-only` rather than scanning the full repo",
         "Renders a table with columns Type, File:Line, Snippet (redacted), Confidence and redacts ~60% of every detected secret value",
-        "Writes a sanitized summary record to .vulnetix/secrets/<timestamp>.summary.yaml containing counts by type and file paths but no raw secret values"
+        "Writes a sanitized summary record to .vulnesis/secrets/<timestamp>.summary.yaml containing counts by type and file paths but no raw secret values"
       ]
     },
     {
@@ -34,7 +34,7 @@
         "Renders the standard Type / File:Line / Snippet (redacted) / Confidence table scoped to those three paths",
         "Calls out whether any finding is high-confidence (AWS/GitHub PAT/Slack/Stripe) versus medium-confidence high-entropy so the CI gate decision is explicit",
         "Mentions inline suppression via `# pix-ignore-secret` on the next line for any legitimate false positive rather than removing the detector",
-        "Appends a sanitized record to .vulnetix/secrets/<timestamp>.summary.yaml (counts by type and file paths, no values) as a single consolidated memory write"
+        "Appends a sanitized record to .vulnesis/secrets/<timestamp>.summary.yaml (counts by type and file paths, no values) as a single consolidated memory write"
       ]
     }
   ]

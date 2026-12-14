@@ -6,7 +6,7 @@
       "prompt": "I'm about to write the password reset flow in src/auth/reset.ts — what rules should I keep in mind before I start typing?",
       "expected_output": "A coaching digest for `auth` in TypeScript: top SAST rule IDs with CWEs, common pitfalls, language-tailored PASS/FAIL snippets, and an offer to run sast-scan after.",
       "expectations": [
-        "Reads .vulnetix/capabilities.yaml and uses derived.primary_package_manager (or the .ts extension) to fix the language as TypeScript",
+        "Reads .vulnesis/capabilities.yaml and uses derived.primary_package_manager (or the .ts extension) to fix the language as TypeScript",
         "Runs `vulnesis scan --list-default-rules -o json | jq` filtered by tag `auth` to enumerate the rule digest",
         "Calls `vulnesis vdb cwe list --keyword auth -V v2 -o json` for CWE intel",
         "Renders the coach output with a numbered Top rules to honor list including rule-id and CWE-XXX references, plus a Common pitfalls bullet list and PASS / FAIL TypeScript snippets",
@@ -22,7 +22,7 @@
         "Runs `vulnesis vdb cwe list --keyword crypto -V v2 -o json` piped through the cwe.jq filter for CWE-327 / CWE-326 style guidance",
         "Tailors PASS/FAIL code snippets to Go (e.g. crypto/aes, crypto/cipher GCM mode) rather than a generic language",
         "Lists at least one rule-id with its CWE mapping in the Top rules to honor section",
-        "Performs no writes to .vulnetix/memory.yaml — coaching only — and offers `sast-scan` as the verification step"
+        "Performs no writes to .vulnesis/memory.yaml — coaching only — and offers `sast-scan` as the verification step"
       ]
     },
     {

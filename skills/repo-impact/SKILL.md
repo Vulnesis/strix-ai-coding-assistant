@@ -60,7 +60,7 @@ This resolves the actual dependency graph, including transitives, and anchors ea
 package to the manifest line that declares it. Grep is not a substitute: it misses
 transitives entirely, which is where most advisories land.
 
-If a scan was already recorded, `.vulnetix/memory.yaml` has it, and
+If a scan was already recorded, `.vulnesis/memory.yaml` has it, and
 `vulnesis agent hook` puts a summary in front of the agent at session start.
 Reuse that when it is current, and say it is a snapshot.
 
@@ -108,7 +108,7 @@ Lead with the verdict. If the answer is NOT AFFECTED, say why in one line — wr
 version, wrong platform, not present — because "no" without a reason gets asked
 again next week.
 
-Record the verdict in `.vulnetix/memory.yaml` so the next session, and
+Record the verdict in `.vulnesis/memory.yaml` so the next session, and
 `dashboard`, can see the decision rather than repeat the work.
 
 Next: `fix <CVE-…>` when the answer is AFFECTED.

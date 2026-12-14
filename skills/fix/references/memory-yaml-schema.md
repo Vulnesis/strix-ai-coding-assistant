@@ -1,11 +1,11 @@
-# Vulnerability Memory File (.vulnetix/memory.yaml)
+# Vulnerability Memory File (.vulnesis/memory.yaml)
 
-This skill maintains a `.vulnetix/memory.yaml` file in the repository root that tracks all vulnerability encounters, decisions, and fix outcomes across sessions. **You MUST read this file at the start of every invocation and update it after every action.**
+This skill maintains a `.vulnesis/memory.yaml` file in the repository root that tracks all vulnerability encounters, decisions, and fix outcomes across sessions. **You MUST read this file at the start of every invocation and update it after every action.**
 
 ### Schema
 
 ```yaml
-# .vulnetix/memory.yaml
+# .vulnesis/memory.yaml
 # Auto-maintained by Vulnesis Claude Code Plugin
 # Do not remove — tracks vulnerability decisions, manifest scans, and fix history
 
@@ -16,7 +16,7 @@ manifests:                                # Tracked manifest files and SBOM scan
     ecosystem: npm
     last_scanned: "2024-01-15T10:30:00Z"  # ISO 8601 UTC
     sbom_generated: true
-    sbom_path: ".vulnetix/scans/package.json.20240115T103000Z.cdx.json"
+    sbom_path: ".vulnesis/scans/package.json.20240115T103000Z.cdx.json"
     vuln_count: 3                         # Vulnerabilities found in last scan
     scan_source: hook                     # hook | fix | exploits | package-search
   services--api--go.mod:
@@ -24,7 +24,7 @@ manifests:                                # Tracked manifest files and SBOM scan
     ecosystem: go
     last_scanned: "2024-01-15T10:31:00Z"
     sbom_generated: true
-    sbom_path: ".vulnetix/scans/services--api--go.mod.20240115T103100Z.cdx.json"
+    sbom_path: ".vulnesis/scans/services--api--go.mod.20240115T103100Z.cdx.json"
     vuln_count: 0
     scan_source: hook
 vulnerabilities:
@@ -37,7 +37,7 @@ vulnerabilities:
       date: "2024-01-15T10:30:00Z"      # ISO 8601 UTC
       source: manifest                   # manifest | lockfile | sbom | scan | user | hook
       file: pom.xml                      # The manifest where it was found
-      sbom: .vulnetix/scans/pom.xml.cdx.json  # CycloneDX v1.7 SBOM (when produced by scan/hook)
+      sbom: .vulnesis/scans/pom.xml.cdx.json  # CycloneDX v1.7 SBOM (when produced by scan/hook)
     versions:
       current: "2.14.1"
       current_source: "lockfile: pom.xml"
@@ -86,7 +86,7 @@ vulnerabilities:
       - url: "https://exploit-db.com/exploits/12345"
         source: exploitdb
         type: poc
-        local_path: ".vulnetix/pocs/CVE-2021-44228/exploit_12345.py"
+        local_path: ".vulnesis/pocs/CVE-2021-44228/exploit_12345.py"
         fetched_date: "2024-01-15T10:35:00Z"
         verified: true
         analysis: "RCE via JNDI lookup, network vector, no auth"

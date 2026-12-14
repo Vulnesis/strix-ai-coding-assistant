@@ -30,7 +30,7 @@ Composes every relevant scanner into a single PR review.
 
 ## Stage 1: Capabilities + scope
 
-Read `.vulnetix/capabilities.yaml`. Decide PR scope:
+Read `.vulnesis/capabilities.yaml`. Decide PR scope:
 - If `--pr <num>` and `binaries.gh: true`: `gh pr diff "$PR" --name-only`
 - Else: `git diff --name-only "${BASE:-origin/main}"...HEAD`
 
@@ -41,12 +41,12 @@ Group changed files by category: source-code, manifest, Dockerfile/Containerfile
 Launch only the scanners with relevant changed files:
 
 ```bash
-[ has_source_changes ]    && vulnesis scan --evaluate-sast --paths "$SRC_PATHS" -o json-sarif > .vulnetix/review/sast.sarif &
-[ has_manifest_changes ]  && vulnesis scan --evaluate-sca --paths "$MANIFEST_PATHS" -o json > .vulnetix/review/sca.json &
-[ true ]                  && vulnesis scan --evaluate-secrets --paths "$ALL_PATHS" -o json > .vulnetix/review/secrets.json &
-[ has_container_changes ] && vulnesis containers --paths "$DOCKER_PATHS" -o json > .vulnetix/review/containers.json &
-[ has_iac_changes ]       && vulnesis iac --paths "$IAC_PATHS" -o json > .vulnetix/review/iac.json &
-[ has_manifest_changes ]  && vulnesis license -o json-spdx > .vulnetix/review/licenses.json &
+[ has_source_changes ]    && vulnesis scan --evaluate-sast --paths "$SRC_PATHS" -o json-sarif > .vulnesis/review/sast.sarif &
+[ has_manifest_changes ]  && vulnesis scan --evaluate-sca --paths "$MANIFEST_PATHS" -o json > .vulnesis/review/sca.json &
+[ true ]                  && vulnesis scan --evaluate-secrets --paths "$ALL_PATHS" -o json > .vulnesis/review/secrets.json &
+[ has_container_changes ] && vulnesis containers --paths "$DOCKER_PATHS" -o json > .vulnesis/review/containers.json &
+[ has_iac_changes ]       && vulnesis iac --paths "$IAC_PATHS" -o json > .vulnesis/review/iac.json &
+[ has_manifest_changes ]  && vulnesis license -o json-spdx > .vulnesis/review/licenses.json &
 wait
 ```
 
@@ -67,7 +67,7 @@ Findings table (max 50 rows, sorted by severity × surface).
 If `--pr <num>` and `binaries.gh: true`, ask the user to confirm posting. On confirm:
 
 ```bash
-gh pr review "$PR" --comment --body-file .vulnetix/review/${TIMESTAMP}.summary.md
+gh pr review "$PR" --comment --body-file .vulnesis/review/${TIMESTAMP}.summary.md
 ```
 
 ## Memory

@@ -22,7 +22,7 @@ graph TB
         CLI["Vulnesis CLI<br/>local scan, manifest edits,<br/>community tier"]
         SK["18 skills<br/>local procedures"]
         HK["3 hooks<br/>vulnesis agent hook"]
-        MEM[".vulnetix/memory.yaml<br/>durable decisions"]
+        MEM[".vulnesis/memory.yaml<br/>durable decisions"]
     end
 
     TURN --> MCP
@@ -56,8 +56,8 @@ Stated once in `skills/_lib/contract.md` and never restated:
 1. `vulnetix_*` MCP tools, if the agent has them.
 2. `vulnesis` on PATH.
 3. Install it: brew → scoop → nix → the install script.
-4. Credentials, in the CLI's own order — env vars, then `.vulnetix/credentials.json`,
-   then the OS keyring, then `.netrc`.
+4. Credentials, in the CLI's own order — `VULNESIS_*` env vars, then
+   `.vulnesis/credentials.json`, then the Package Firewall entry in `.netrc`.
 5. With none of those, built-in Community credentials, and say so.
 
 ## Hooks
@@ -169,7 +169,7 @@ No skill gets bare `Bash`. No read-only skill gets `Write`.
 
 ## Memory
 
-`.vulnetix/memory.yaml` holds durable decisions: the last scan's counts, and one
+`.vulnesis/memory.yaml` holds durable decisions: the last scan's counts, and one
 record per finding with severity, KEV membership, status and the fix version.
 
 `session-context` reads it at SessionStart to tell the agent what the repository
@@ -182,7 +182,7 @@ write at the end.
 
 ## Capabilities
 
-`.vulnetix/capabilities.yaml` records which tools this machine has and which
+`.vulnesis/capabilities.yaml` records which tools this machine has and which
 project markers this repository has, so a skill can scope itself.
 
 `vulnesis agent capabilities` writes it. It was a shell hook until it moved into

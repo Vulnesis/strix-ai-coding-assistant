@@ -4,9 +4,9 @@
     {
       "id": 1,
       "prompt": "Generate a CycloneDX SBOM for the repo so we can attach it to today's release.",
-      "expected_output": "A CycloneDX 1.7 SBOM written to a timestamped directory under .vulnetix/sboms/, with component and dependency counts surfaced.",
+      "expected_output": "A CycloneDX 1.7 SBOM written to a timestamped directory under .vulnesis/sboms/, with component and dependency counts surfaced.",
       "expectations": [
-        "Creates output directory `.vulnetix/sboms/$(date -u +%Y%m%dT%H%M%SZ)/`",
+        "Creates output directory `.vulnesis/sboms/$(date -u +%Y%m%dT%H%M%SZ)/`",
         "Runs `vulnesis scan -o json-cyclonedx > $OUT/sbom.cdx.json`",
         "Produces CycloneDX 1.7 (not 1.4/1.5/1.6) and reports it in the render block",
         "Surfaces component count and dependency count in the output summary",
@@ -19,7 +19,7 @@
       "expected_output": "Two SBOMs (sbom.cdx.json + sbom.spdx.json) in a timestamped directory, with a cosign signature bundle and a syft cross-validation delta surfaced.",
       "expectations": [
         "Generates `sbom.cdx.json` via `vulnesis scan -o json-cyclonedx` AND `sbom.spdx.json` via `vulnesis license -o json-spdx`",
-        "Reads `.vulnetix/capabilities.yaml`; if `binaries.cosign: true`, runs `cosign sign-blob --yes ... --bundle $OUT/sbom.cdx.json.sig.bundle`",
+        "Reads `.vulnesis/capabilities.yaml`; if `binaries.cosign: true`, runs `cosign sign-blob --yes ... --bundle $OUT/sbom.cdx.json.sig.bundle`",
         "If `binaries.cosign: false`, surfaces an install hint and skips signing rather than failing silently",
         "If `binaries.syft: true`, runs `syft \"$(pwd)\" -o cyclonedx-json > $OUT/sbom.syft.cdx.json` and reports the component-count delta vs Vulnetix",
         "Never overwrites a previous SBOM — each invocation creates a new ISO8601-stamped directory"
@@ -31,7 +31,7 @@
       "expected_output": "A CycloneDX 1.7 SBOM with the VEX block embedded inline (rather than a separate file), output paths surfaced for downstream chaining.",
       "expectations": [
         "Passes `--include-vex` so VEX is embedded into the CycloneDX 1.7 SBOM rather than emitted as a separate file",
-        "Writes the output under `.vulnetix/sboms/<ISO8601>/sbom.cdx.json`",
+        "Writes the output under `.vulnesis/sboms/<ISO8601>/sbom.cdx.json`",
         "Checks `components.length` before declaring success — warns if the repo has no manifests and the SBOM only contains application metadata",
         "Renders the final summary block listing CycloneDX path, SPDX path (or skipped), Signature path (or none), and Cross-validation status",
         "Does NOT confuse `vulnesis scan -o json-cyclonedx` (CycloneDX 1.7) with `vulnesis license -o json-spdx` (SPDX 2.3) — uses each flag for its specific format"

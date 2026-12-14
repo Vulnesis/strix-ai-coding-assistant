@@ -31,12 +31,12 @@ Multi-step agent for "upgrade everything safely". Composes `vulnesis agent capab
 
 ## Stage 1: Capabilities
 
-Run `vulnesis agent capabilities --force`. Read `.vulnetix/capabilities.yaml`. If `derived.primary_package_manager == unknown`, ask the user which package manager to target.
+Run `vulnesis agent capabilities --force`. Read `.vulnesis/capabilities.yaml`. If `derived.primary_package_manager == unknown`, ask the user which package manager to target.
 
 ## Stage 2: Inventory
 
 ```bash
-vulnesis scan --evaluate-sca -o json --disable-memory > .vulnetix/upgrade/inventory.json
+vulnesis scan --evaluate-sca -o json --disable-memory > .vulnesis/upgrade/inventory.json
 ```
 
 Parse the result into a queue: each item is `(package, current, fixed_version_target, severity, vuln_id)` for any package with a known fix.

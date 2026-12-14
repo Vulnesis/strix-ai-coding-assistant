@@ -3,14 +3,14 @@
   "should_trigger": [
     "Generate an OpenVEX attestation from our triage decisions",
     "Publish VEX statements for the supply-chain consumers",
-    "Build a CycloneDX VEX document from .vulnetix/memory.yaml",
+    "Build a CycloneDX VEX document from .vulnesis/memory.yaml",
     "A customer needs an OpenVEX attestation for the latest delivery",
     "Attach VEX status as a comment on this PR",
     "Sign the VEX document with cosign and upload it to Vulnetix",
     "I need the durable record of what was decided — produce VEX output",
     "Render an attestation showing not_affected and fixed entries",
     "Post the VEX summary to PR 482 so reviewers can see dispositions",
-    "Convert our memory.yaml decisions into a VEX file under .vulnetix/vex/"
+    "Convert our memory.yaml decisions into a VEX file under .vulnesis/vex/"
   ],
   "should_not_trigger": [
     "Apply the fix for CVE-2024-1234 to package.json (should route to fix)",

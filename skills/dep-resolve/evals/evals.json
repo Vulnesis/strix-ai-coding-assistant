@@ -6,11 +6,11 @@
       "prompt": "`fix` told me to bump `glob-parent` to 6.0.2 but `npm install` is failing with a peer-dep conflict from chokidar. Help me resolve it.",
       "expected_output": "A dep-tree diagnosis plus a ranked resolution (single bump, override, safe-harbour inline, or detection workaround) with a manifest edit awaiting user approval.",
       "expectations": [
-        "Reads .vulnetix/capabilities.yaml to identify primary_package_manager and selects `npm ls glob-parent` for tree mapping",
+        "Reads .vulnesis/capabilities.yaml to identify primary_package_manager and selects `npm ls glob-parent` for tree mapping",
         "Calls `vulnesis vdb versions glob-parent` and `vulnesis vdb fixes glob-parent` piped through versions.jq / fixes.jq",
         "Proposes resolution in priority order: single bump, then npm `overrides` block, then safe-harbour inline (Type A0), then detection-rules workaround",
         "Pauses for user approval before writing any manifest/package.json edits",
-        "Appends `event: dep-resolve` with the chosen resolution path to .vulnetix/memory.yaml"
+        "Appends `event: dep-resolve` with the chosen resolution path to .vulnesis/memory.yaml"
       ]
     },
     {
@@ -34,7 +34,7 @@
         "Recommends option 3 safe-harbour inline (Type A0) and hands off to `fix` for the inline patch",
         "Warns that inline-as-first-party requires copying the upstream LICENSE file due to license obligations",
         "Mentions option 4 fallback: `detection-rules <vuln-id>` while waiting for upstream",
-        "Writes `event: dep-resolve` to .vulnetix/memory.yaml noting the inline path chosen"
+        "Writes `event: dep-resolve` to .vulnesis/memory.yaml noting the inline path chosen"
       ]
     }
   ]

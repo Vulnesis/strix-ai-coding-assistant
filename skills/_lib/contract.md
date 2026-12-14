@@ -28,23 +28,23 @@ command -v vulnesis >/dev/null 2>&1 || {
 }
 ```
 
-**Brand.** Vulnetix (vulnetix.com) is the default. If `VULNESIS_BRAND` is
-`vulnesis`, use the vulnes.is equivalent of every
-vulnetix.com URL in this library instead — `vulnetix.com` becomes `vulnes.is`,
-and a deeper host joins its labels with hyphens (`cli.vulnetix.com` →
-`cli.vulnes.is`, `api.vdb.vulnetix.com` → `api-vdb.vulnes.is`). Only the host
-changes; `VULNETIX_*` variables stay as they are, and the CLI is `vulnesis`
-under either brand (it was renamed from `vulnetix`, with no `vulnetix` shim).
+**Brand.** Vulnesis (vulnes.is) is the default, as it is in the CLI. Every URL
+in this library is a vulnes.is one. `VULNESIS_BRAND=vulnetix` opts into the
+retired vulnetix.com hosts; only then use the vulnetix.com equivalent of a URL
+here — `vulnes.is` becomes `vulnetix.com`, and a hyphenated host splits back
+into labels (`api-vdb.vulnes.is` → `api.vdb.vulnetix.com`). Under either brand
+the CLI is `vulnesis` (it was renamed from `vulnetix`, with no `vulnetix`
+shim), its variables are `VULNESIS_*`, and its state lives in `.vulnesis/`.
 
 Then `vulnesis agent install`, which wires this machine's agents up properly —
 hooks in each host's own dialect, skills in each host's real directory, and the
 MCP server configured where the host speaks MCP.
 
-**4. Credentials.** The CLI finds them itself, in this order: `VULNETIX_API_TOKEN`;
-`VULNETIX_API_KEY` + `VULNETIX_ORG_ID`; `VVD_ORG` + `VVD_SECRET`;
-`./.vulnetix/credentials.json`; `~/.vulnetix/credentials.json`; the OS keyring;
-`.netrc`. Do not re-derive this and do not ask the user for a key you could have
-found.
+**4. Credentials.** The CLI finds them itself, in this order: `VULNESIS_API_TOKEN`;
+`VULNESIS_API_KEY` + `VULNESIS_ORG_ID`; `VVD_ORG` + `VVD_SECRET`;
+`./.vulnesis/credentials.json`; `~/.vulnesis/credentials.json`; the Package
+Firewall entry in `.netrc`. The old `VULNETIX_*` names are ignored. Do not
+re-derive this and do not ask the user for a key you could have found.
 
 **5. With none of those, it still works.** The CLI falls back to built-in
 Community credentials. Reads work; the rate limit is shared with every other
@@ -53,9 +53,9 @@ words, rather than presenting it as an error:
 
 > Running on the shared Community tier — reads work, rate limits are shared, and
 > scans produce no stored snapshot. A free Community key with its own quota:
-> https://www.vulnetix.com/resolve/register, then `vulnesis auth login`.
+> https://www.vulnes.is/resolve/register, then `vulnesis auth login`.
 
-(Under `VULNESIS_BRAND=vulnesis`, quote https://www.vulnes.is/resolve/register
+(Under `VULNESIS_BRAND=vulnetix`, quote https://www.vulnetix.com/resolve/register
 instead.)
 
 `vulnesis auth login` runs a browser device grant: it prints a URL and a code that
@@ -167,7 +167,7 @@ description has to say *when to use this*, not only what it does.
 
 ## 7. Memory
 
-`.vulnetix/memory.yaml` is the durable record. Write to it only for a decision the
+`.vulnesis/memory.yaml` is the durable record. Write to it only for a decision the
 user would expect to find later.
 
 - Mutating skills (`fix`, `dep-resolve`, `verify-fix`) append a `history` event.
@@ -182,7 +182,7 @@ last scan found, so what a skill records is what the next session opens with.
 
 ## 8. Capabilities
 
-`.vulnetix/capabilities.yaml` records which tools this machine has and which
+`.vulnesis/capabilities.yaml` records which tools this machine has and which
 project markers this repository has. Read it to scope yourself — do not offer a
 container workflow in a repository with no container files, and do not reach for a
 binary that is not installed.

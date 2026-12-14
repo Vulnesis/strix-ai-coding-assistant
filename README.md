@@ -134,13 +134,13 @@ That prints a URL and a code, and blocks until you approve in a browser. Sign-in
 supports password, GitHub, Google and passkeys.
 
 The CLI finds an existing credential on its own, in this order:
-`VULNETIX_API_TOKEN`; `VULNETIX_API_KEY` + `VULNETIX_ORG_ID`; `VVD_ORG` +
-`VVD_SECRET`; `./.vulnetix/credentials.json`; `~/.vulnetix/credentials.json`; the
-OS keyring; `.netrc`.
+`VULNESIS_API_TOKEN`; `VULNESIS_API_KEY` + `VULNESIS_ORG_ID`; `VVD_ORG` +
+`VVD_SECRET`; `./.vulnesis/credentials.json`; `~/.vulnesis/credentials.json`; the
+Package Firewall entry in `.netrc`. The old `VULNETIX_*` names are ignored.
 
 ## Configuration
 
-`.vulnetix/agent.yaml`, all optional:
+`.vulnesis/agent.yaml`, all optional:
 
 ```yaml
 agent:
@@ -210,4 +210,4 @@ Apache-2.0. See [LICENSE](LICENSE).
 - [MCP server](https://www.vulnes.is/features/mcp-server)
 - [VDB API reference](https://redocly.github.io/redoc/?url=https://api-vdb.vulnes.is/v1/spec)
 
-Issues: [github.com/Vulnetix/pix-ai-coding-assistant](https://github.com/Vulnesis/strix-ai-coding-assistant).
+Issues: [github.com/Vulnesis/strix-ai-coding-assistant](https://github.com/Vulnesis/strix-ai-coding-assistant).

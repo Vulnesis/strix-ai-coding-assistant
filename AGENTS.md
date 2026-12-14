@@ -156,7 +156,7 @@ The `bulk-triage` agent runs `/vulnetix:exploits` in parallel across multiple vu
 ```mermaid
 graph TD
     subgraph "Repo Root"
-        VD[".vulnetix/"]
+        VD[".vulnesis/"]
         VD --> MY["memory.yaml<br/>Vulnerability state"]
         VD --> SC["scans/<br/>CycloneDX SBOMs"]
         VD --> PC["pocs/<br/>Cached exploit source"]
@@ -180,7 +180,7 @@ graph TD
 - **Hook scripts** are bash, registered in `hooks/hooks.json`, must exit 0 for informational output or non-zero to block
 - **Agent definitions** are markdown files in `agents/` with frontmatter (`name`, `description`, `effort`, `maxTurns`, `allowed-tools`, `model`)
 - **Docs** live in [Vulnesis/platform-docs](https://github.com/Vulnesis/platform-docs) under the `/pix/` segment of https://docs.vulnes.is. This repo has no docs site: every registered feature must have a corresponding page there
-- The canonical schema for `.vulnetix/memory.yaml` is defined in `skills/fix/references/memory-yaml-schema.md`
+- The canonical schema for `.vulnesis/memory.yaml` is defined in `skills/fix/references/memory-yaml-schema.md`
 - All skills share memory — coordinate writes carefully, especially in the bulk-triage agent
 
 ### Skill quality gate

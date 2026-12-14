@@ -31,7 +31,7 @@ Run when a CVE goes hot. Composes `repo-impact`, `vulnesis vdb iocs`, `detection
 
 ## Stage 1: Confirm scope + capabilities
 
-Read `.vulnetix/capabilities.yaml`. If session-old, force refresh. Load `.vulnetix/memory.yaml`.
+Read `.vulnesis/capabilities.yaml`. If session-old, force refresh. Load `.vulnesis/memory.yaml`.
 
 Run in parallel (single message, multiple Bash calls):
 
@@ -50,16 +50,16 @@ Active if: KEV-listed OR sightings within 30 days OR EPSS > 0.5. Else dormant â€
 
 ## Stage 3: Containment intel
 
-Render the IOCs + ATT&CK summary. Save STIX bundle to `.vulnetix/iocs/${VULN_ID}.stix.json` if `derived.soar == "stix"`.
+Render the IOCs + ATT&CK summary. Save STIX bundle to `.vulnesis/iocs/${VULN_ID}.stix.json` if `derived.soar == "stix"`.
 
 ## Stage 4: Detection deployment
 
 For each family in `derived.detection_stack` (skip absent families):
 
 ```bash
-vulnesis vdb snort-rules list --cve-id "$VULN_ID" --format rules > .vulnetix/detection/$VULN_ID/snort.rules
-vulnesis vdb yara-rules list --cve-id "$VULN_ID" --format rules > .vulnetix/detection/$VULN_ID/vuln.yar
-vulnesis vdb nuclei get "$VULN_ID" --format yaml > .vulnetix/detection/$VULN_ID/nuclei.yaml
+vulnesis vdb snort-rules list --cve-id "$VULN_ID" --format rules > .vulnesis/detection/$VULN_ID/snort.rules
+vulnesis vdb yara-rules list --cve-id "$VULN_ID" --format rules > .vulnesis/detection/$VULN_ID/vuln.yar
+vulnesis vdb nuclei get "$VULN_ID" --format yaml > .vulnesis/detection/$VULN_ID/nuclei.yaml
 ```
 
 ## Stage 5: Patch path
@@ -77,7 +77,7 @@ If no fix:
 Append decision to memory and generate VEX:
 
 ```bash
-vulnesis triage --provider vulnetix --vex-format openvex -o json > .vulnetix/vex/${VULN_ID}.${TIMESTAMP}.vex.json
+vulnesis triage --provider vulnetix --vex-format openvex -o json > .vulnesis/vex/${VULN_ID}.${TIMESTAMP}.vex.json
 ```
 
 Optionally upload via `vex-publish --upload` (ask user).

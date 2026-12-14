@@ -32,7 +32,7 @@ Follows `skills/_lib/contract.md`. In short: use the `vulnetix_*` MCP tools when
 
 ## Step 1: Load capabilities
 
-Read `.vulnetix/capabilities.yaml`. Note `binaries.git` (required for `--staged-only`).
+Read `.vulnesis/capabilities.yaml`. Note `binaries.git` (required for `--staged-only`).
 
 ## Step 2: Decide scope
 
@@ -43,7 +43,7 @@ Read `.vulnetix/capabilities.yaml`. Note `binaries.git` (required for `--staged-
 ## Step 3: Run scan
 
 ```bash
-vulnesis secrets --paths "$PATHS" -o json > .vulnetix/secrets.${TIMESTAMP}.json
+vulnesis secrets --paths "$PATHS" -o json > .vulnesis/secrets.${TIMESTAMP}.json
 ```
 
 Or via integrated scan:
@@ -72,7 +72,7 @@ If a secret is found in a committed file (not just staged):
 
 ## Memory update
 
-Append a sanitized record to `.vulnetix/secrets/${TIMESTAMP}.summary.yaml` (counts by type, file paths, no values).
+Append a sanitized record to `.vulnesis/secrets/${TIMESTAMP}.summary.yaml` (counts by type, file paths, no values).
 
 ## Edge cases & gotchas
 

@@ -31,15 +31,15 @@ metadata:
 Follows `skills/_lib/contract.md`. In short: use the `vulnetix_*` MCP tools when the agent has them and the CLI otherwise — both shape their own output, so there is no jq step any more. Independent calls go out as concurrent Bash tool calls in one message. One trailing suggestion, not a playbook. See the contract for surface selection, output style and memory writes.
 
 
-This skill reads `.vulnetix/memory.yaml` and displays a comprehensive vulnerability status report. It is read-only and does not modify any files.
+This skill reads `.vulnesis/memory.yaml` and displays a comprehensive vulnerability status report. It is read-only and does not modify any files.
 
 ## Workflow
 
 ### Step 1: Load Memory
 
-1. Use **Glob** to check if `.vulnetix/memory.yaml` exists in the repo root
+1. Use **Glob** to check if `.vulnesis/memory.yaml` exists in the repo root
 2. If it does not exist, display: **"No vulnerability data found. Run `repo-impact <CVE-…>` or `vulnetix_exploits` (MCP) to start tracking."** and stop.
-3. Use **Read** to load the full contents of `.vulnetix/memory.yaml`
+3. Use **Read** to load the full contents of `.vulnesis/memory.yaml`
 
 ### Step 2: Parse and Categorize
 
@@ -132,7 +132,7 @@ Always end with: `"Use vulnesis vdb vuln <id> for detailed info on any vulnerabi
 
 ## Edge cases & gotchas
 
-- Reads `.vulnetix/memory.yaml` only. If the file is missing, the skill exits silently — run `repo-impact` or `vulnetix_vuln` (MCP) or `vulnesis vdb vuln <id>` first to populate.
+- Reads `.vulnesis/memory.yaml` only. If the file is missing, the skill exits silently — run `repo-impact` or `vulnetix_vuln` (MCP) or `vulnesis vdb vuln <id>` first to populate.
 - `decision.choice` is a closed enum; entries with arbitrary strings render under "Unknown decision".
 - Mermaid pie chart of decisions is auto-skipped if the total is < 3 (avoids rendering near-empty visuals).
 - For repos with > 200 tracked vulns, the dashboard caps the table at 50 rows sorted by CWSS — full list is in `memory.yaml`.

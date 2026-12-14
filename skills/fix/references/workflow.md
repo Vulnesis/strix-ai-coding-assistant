@@ -5,7 +5,7 @@
 Before anything else:
 
 **0a. Load memory file:**
-1. Use **Glob** to search for `.vulnetix/memory.yaml` in the repo root
+1. Use **Glob** to search for `.vulnesis/memory.yaml` in the repo root
 2. If it exists, use **Read** to load it
 3. Check if the current vuln ID (from `$ARGUMENTS`) or any known aliases appear in the file
 4. If a prior entry exists:
@@ -18,7 +18,7 @@ Before anything else:
 5. If no prior entry exists, proceed normally — a new entry will be created in Step 8.
 
 **0b. Check for existing CycloneDX SBOMs:**
-1. Use **Glob** for `.vulnetix/scans/*.cdx.json`
+1. Use **Glob** for `.vulnesis/scans/*.cdx.json`
 2. If SBOMs exist, scan them for the current vuln ID — this provides pre-existing context about which manifests surfaced this vulnerability and what component versions were scanned
 3. Reference the SBOM path in the memory entry's `discovery.sbom` field when creating or updating entries
 
@@ -170,7 +170,7 @@ You MUST perform a thorough scan that goes beyond the current working directory.
 
 #### 3a-pre: Check for Cached SBOMs
 
-Before scanning, check the `manifests` section of `.vulnetix/memory.yaml` for recently scanned files. If a manifest was scanned by the pre-commit hook (or a prior skill invocation) within the last 24 hours (`last_scanned` timestamp), read the cached SBOM from `sbom_path` instead of re-scanning. This avoids redundant API calls. If the SBOM file is missing or stale, proceed with a fresh scan.
+Before scanning, check the `manifests` section of `.vulnesis/memory.yaml` for recently scanned files. If a manifest was scanned by the pre-commit hook (or a prior skill invocation) within the last 24 hours (`last_scanned` timestamp), read the cached SBOM from `sbom_path` instead of re-scanning. This avoids redundant API calls. If the SBOM file is missing or stale, proceed with a fresh scan.
 
 #### 3a: Find All Manifest and Lockfiles
 
@@ -322,9 +322,9 @@ Before making any changes, preserve the current state so the user can roll back:
 
 ```bash
 # Copy lockfiles and manifests to a backup location
-cp package-lock.json package-lock.json.vulnetix-backup 2>/dev/null
-cp yarn.lock yarn.lock.vulnetix-backup 2>/dev/null
-cp pom.xml pom.xml.vulnetix-backup 2>/dev/null
+cp package-lock.json package-lock.json.vulnesis-backup 2>/dev/null
+cp yarn.lock yarn.lock.vulnesis-backup 2>/dev/null
+cp pom.xml pom.xml.vulnesis-backup 2>/dev/null
 # ... for each relevant file
 ```
 
@@ -424,7 +424,7 @@ If the dry run succeeds, inform the user that the fix resolves cleanly.
 If any step fails and the fix cannot be completed, restore from backups:
 
 ```bash
-mv package-lock.json.vulnetix-backup package-lock.json 2>/dev/null
+mv package-lock.json.vulnesis-backup package-lock.json 2>/dev/null
 # ... for each backed-up file
 ```
 
@@ -445,12 +445,12 @@ mvn test             # Maven
 
 2. **Re-scan for the vulnerability and persist the CycloneDX SBOM:**
 ```bash
-mkdir -p .vulnetix/scans
-vulnesis scan --file <manifest> -f cdx17 > .vulnetix/scans/<sanitized-manifest>.cdx.json
+mkdir -p .vulnesis/scans
+vulnesis scan --file <manifest> -f cdx17 > .vulnesis/scans/<sanitized-manifest>.cdx.json
 ```
    - Use the same naming convention as the pre-commit hook: replace `/` with `--` in the manifest path
-   - This overwrites any prior SBOM for the same manifest, so `.vulnetix/scans/` always has the latest scan
-   - Update the `discovery.sbom` field in `.vulnetix/memory.yaml` to point to this file
+   - This overwrites any prior SBOM for the same manifest, so `.vulnesis/scans/` always has the latest scan
+   - Update the `discovery.sbom` field in `.vulnesis/memory.yaml` to point to this file
 
 3. **Report results** including all version details:
 ```
@@ -471,7 +471,7 @@ If the scan still shows the vulnerability, explain that it may be a transitive d
 
 ### Step 8: Update Vulnerability Memory
 
-After **every** action in this skill — whether a fix was applied, the user made a decision, or new information was discovered — update `.vulnetix/memory.yaml`.
+After **every** action in this skill — whether a fix was applied, the user made a decision, or new information was discovered — update `.vulnesis/memory.yaml`.
 
 #### 8a: Create or Update the Entry
 
@@ -487,7 +487,7 @@ Use **Read** to load the current file (if it exists), then use **Write** to upda
       date: "<current ISO 8601 UTC timestamp>"
       source: <manifest|lockfile|sbom|scan|user|hook>
       file: <file where found, or null>
-      sbom: <.vulnetix/scans/<manifest>.cdx.json, or null>
+      sbom: <.vulnesis/scans/<manifest>.cdx.json, or null>
     versions:
       current: "<detected version>"
       current_source: "<how version was determined>"
@@ -576,7 +576,7 @@ If the VDB response reveals that this vuln ID has aliases (e.g., a CVE maps to a
 
 #### 8g: Update Manifests Section
 
-If any manifest files were scanned during this fix workflow (Step 3 or Step 7), update the `manifests` section of `.vulnetix/memory.yaml`:
+If any manifest files were scanned during this fix workflow (Step 3 or Step 7), update the `manifests` section of `.vulnesis/memory.yaml`:
 - For each scanned manifest: set `last_scanned` to current timestamp, `vuln_count` to the result, `scan_source: fix`
 - If a new CycloneDX SBOM was generated, set `sbom_generated: true` and update `sbom_path`
 - If a manifest was discovered that isn't already tracked, add a new entry with its `path`, `ecosystem`, and scan metadata

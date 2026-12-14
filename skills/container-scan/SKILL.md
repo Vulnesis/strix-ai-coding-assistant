@@ -33,12 +33,12 @@ Follows `skills/_lib/contract.md`. In short: use the `vulnetix_*` MCP tools when
 
 ## Step 1: Load capabilities
 
-Read `.vulnetix/capabilities.yaml`. Note: `binaries.{docker,podman,trivy,grype,syft}`, `repo.{dockerfile,containerfile,compose,docker_compose}`. If no container artifacts found AND no `--image` argument, abort with a one-liner.
+Read `.vulnesis/capabilities.yaml`. Note: `binaries.{docker,podman,trivy,grype,syft}`, `repo.{dockerfile,containerfile,compose,docker_compose}`. If no container artifacts found AND no `--image` argument, abort with a one-liner.
 
 ## Step 2: Run Vulnesis container analysis
 
 ```bash
-vulnesis containers --paths "$DOCKERFILE_PATHS" -o json > .vulnetix/containers.${TIMESTAMP}.json
+vulnesis containers --paths "$DOCKERFILE_PATHS" -o json > .vulnesis/containers.${TIMESTAMP}.json
 ```
 
 Or:
@@ -55,16 +55,16 @@ For each available binary:
 
 - `binaries.trivy: true` →
   ```bash
-  trivy config "$DOCKERFILE_PATH" --format json > .vulnetix/containers/trivy.config.json
-  trivy image "$IMAGE" --format json > .vulnetix/containers/trivy.image.json   # if --image
+  trivy config "$DOCKERFILE_PATH" --format json > .vulnesis/containers/trivy.config.json
+  trivy image "$IMAGE" --format json > .vulnesis/containers/trivy.image.json   # if --image
   ```
 - `binaries.grype: true` AND `--image` →
   ```bash
-  grype "$IMAGE" -o json > .vulnetix/containers/grype.json
+  grype "$IMAGE" -o json > .vulnesis/containers/grype.json
   ```
 - `binaries.syft: true` AND `--image` →
   ```bash
-  syft "$IMAGE" -o cyclonedx-json > .vulnetix/containers/${IMAGE//[\/:]/_}.cdx.json
+  syft "$IMAGE" -o cyclonedx-json > .vulnesis/containers/${IMAGE//[\/:]/_}.cdx.json
   ```
 
 Merge findings into a unified table; de-dup by CVE+package.
@@ -80,7 +80,7 @@ Plus a "Hardening checklist" section: USER directive, healthcheck, pinned versio
 
 ## Memory update
 
-Write `.vulnetix/containers/<timestamp>.summary.yaml` with finding counts by severity.
+Write `.vulnesis/containers/<timestamp>.summary.yaml` with finding counts by severity.
 
 ## Edge cases & gotchas
 

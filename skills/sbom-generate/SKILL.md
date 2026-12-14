@@ -33,12 +33,12 @@ Follows `skills/_lib/contract.md`. In short: use the `vulnetix_*` MCP tools when
 
 ## Step 1: Load capabilities
 
-Read `.vulnetix/capabilities.yaml`. Use `binaries.cosign` to gate signing. If user asks for `--sign` without cosign, surface install hint and skip signing.
+Read `.vulnesis/capabilities.yaml`. Use `binaries.cosign` to gate signing. If user asks for `--sign` without cosign, surface install hint and skip signing.
 
 ## Step 2: Generate
 
 ```bash
-OUT="${OUTPUT_DIR:-.vulnetix/sboms/$(date -u +%Y%m%dT%H%M%SZ)}"
+OUT="${OUTPUT_DIR:-.vulnesis/sboms/$(date -u +%Y%m%dT%H%M%SZ)}"
 mkdir -p "$OUT"
 
 if [[ "$FORMAT" == "cyclonedx" ]] || [[ "$FORMAT" == "both" ]]; then
@@ -84,5 +84,5 @@ Suggest the `compliance-bundler` agent for a full compliance bundle, or `vex-pub
 - Cosign signing requires keyless OIDC identity (Fulcio) or `--key file:cosign.key`. CI runners typically have OIDC; dev laptops may not.
 - Cross-validation with syft requires `binaries.syft: true`. The delta = Vulnesis components - syft components; non-zero delta usually means private packages.
 - CycloneDX 1.7 supports VEX-in-SBOM; pass `--include-vex` to embed the VEX block (otherwise it is a separate file).
-- Output directory `.vulnetix/sboms/<ISO8601>/` is created on every invocation; never overwrites.
+- Output directory `.vulnesis/sboms/<ISO8601>/` is created on every invocation; never overwrites.
 - For repos with no manifest files, the SBOM contains only the application metadata (no components). Check `components.length` before publishing.

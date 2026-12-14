@@ -28,12 +28,12 @@ cooldown: per-session
 
 ## Stage 1: Capabilities
 
-Read `.vulnetix/capabilities.yaml`. Note `binaries.cosign`, `binaries.syft`.
+Read `.vulnesis/capabilities.yaml`. Note `binaries.cosign`, `binaries.syft`.
 
 ## Stage 2: Generate artifacts in parallel
 
 ```bash
-OUT=".vulnetix/compliance/$(date -u +%Y%m%dT%H%M%SZ)"
+OUT=".vulnesis/compliance/$(date -u +%Y%m%dT%H%M%SZ)"
 mkdir -p "$OUT"
 
 vulnesis scan -o json-cyclonedx > "$OUT/sbom.cdx.json" &
@@ -85,5 +85,5 @@ Compliance bundle: $OUT
 - Cosign signing prefers keyless OIDC (Fulcio); local devs without OIDC must use `--key file:cosign.key`.
 - Manifest.json SHA-256 sums computed AFTER signing — re-verify with `sha256sum -c manifest.json` before archive.
 - Optional `--upload` sends VEX only; SBOM/SARIF/SPDX stay local unless `--upload-all`.
-- Output dir is `.vulnetix/compliance/<ISO8601>/`; multiple runs create siblings, never overwrite.
+- Output dir is `.vulnesis/compliance/<ISO8601>/`; multiple runs create siblings, never overwrite.
 - Empty repo (no manifests) produces a near-empty SBOM; verify `components.length > 0` before publishing.

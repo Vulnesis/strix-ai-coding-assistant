@@ -6,11 +6,11 @@
       "prompt": "Scan my Dockerfile before I build — looking for misconfig and base-image CVEs.",
       "expected_output": "A Vulnetix container analysis of the Dockerfile with findings on base-image risk, EOL bases, exposed secrets, missing USER, root processes, healthchecks, and vulnerable system packages.",
       "expectations": [
-        "`.vulnetix/capabilities.yaml` is read for `binaries.{docker,podman,trivy,grype,syft}` and `repo.{dockerfile,containerfile,compose}`",
-        "`vulnesis containers --paths $DOCKERFILE_PATHS -o json > .vulnetix/containers.${TIMESTAMP}.json` is invoked",
+        "`.vulnesis/capabilities.yaml` is read for `binaries.{docker,podman,trivy,grype,syft}` and `repo.{dockerfile,containerfile,compose}`",
+        "`vulnesis containers --paths $DOCKERFILE_PATHS -o json > .vulnesis/containers.${TIMESTAMP}.json` is invoked",
         "Findings table includes columns Severity, Source, Issue, File / Layer, Fix",
         "A Hardening checklist section covers USER directive, healthcheck, pinned versions, layer minimisation",
-        "Summary is written to `.vulnetix/containers/<timestamp>.summary.yaml` with finding counts by severity"
+        "Summary is written to `.vulnesis/containers/<timestamp>.summary.yaml` with finding counts by severity"
       ]
     },
     {
@@ -28,9 +28,9 @@
     {
       "id": 3,
       "prompt": "Build a CycloneDX SBOM for our prod image plus a CVE list.",
-      "expected_output": "Syft-generated CycloneDX JSON SBOM alongside a Vulnetix/Trivy CVE table for the same image.",
+      "expected_output": "Syft-generated CycloneDX JSON SBOM alongside a Vulnesis/Trivy CVE table for the same image.",
       "expectations": [
-        "`syft $IMAGE -o cyclonedx-json > .vulnetix/containers/${IMAGE//[\\/:]/_}.cdx.json` is invoked when `binaries.syft: true`",
+        "`syft $IMAGE -o cyclonedx-json > .vulnesis/containers/${IMAGE//[\\/:]/_}.cdx.json` is invoked when `binaries.syft: true`",
         "`vulnesis scan --enable-containers` or `vulnesis containers` is invoked for the Vulnetix layer",
         "Output table includes a Fix column with concrete remediation (e.g. base-image bump)",
         "EOL base-image status is sourced from `vulnesis vdb product`",

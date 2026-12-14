@@ -55,7 +55,7 @@ jobs:
         continue-on-error: true
         uses: actions/checkout@v7.0.1
         with:
-          repository: Vulnetix/vulnetix-fixture-app
+          repository: Vulnesis/vulnesis-fixture-app
           path: .fixture-repo
           token: ${{ secrets.GH_MODULES_PAT }}
 
@@ -103,7 +103,7 @@ jobs:
         if: steps.gate.outputs.skip != 'true'
         uses: actions/checkout@v7.0.1
         with:
-          repository: Vulnetix/vulnetix-fixture-app
+          repository: Vulnesis/vulnesis-fixture-app
           path: .fixture-repo
           token: ${{ secrets.GH_MODULES_PAT }}
 

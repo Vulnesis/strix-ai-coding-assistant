@@ -35,7 +35,7 @@ Static analysis on source code. Capability-aware: optionally augmented with the 
 
 ## Step 1: Load capabilities
 
-Read `.vulnetix/capabilities.yaml`. Note `binaries.semgrep`, `repo.semgrep_config`.
+Read `.vulnesis/capabilities.yaml`. Note `binaries.semgrep`, `repo.semgrep_config`.
 
 ## Step 2: Decide scope
 
@@ -44,7 +44,7 @@ If `--paths` given → scan those paths. Else scan files changed since `git merg
 ## Step 3: Run scan
 
 ```bash
-vulnesis sast --paths "$PATHS" -o json-sarif > .vulnetix/sast.${TIMESTAMP}.sarif
+vulnesis sast --paths "$PATHS" -o json-sarif > .vulnesis/sast.${TIMESTAMP}.sarif
 ```
 
 If `--rule-id` provided, pass through.
@@ -55,7 +55,7 @@ If `--baseline`, also run `vulnesis scan --evaluate-sast --list-default-rules -o
 If `binaries.semgrep: true` AND `repo.semgrep_config: true`:
 
 ```bash
-semgrep --config .semgrep --json --quiet "$PATHS" > .vulnetix/sast.semgrep.${TIMESTAMP}.json
+semgrep --config .semgrep --json --quiet "$PATHS" > .vulnesis/sast.semgrep.${TIMESTAMP}.json
 ```
 
 Merge findings into the SARIF report (de-duped by file:line:rule).
@@ -68,7 +68,7 @@ Group by severity (critical → low). Suggest `secure-code-write` for repeated r
 
 ## Memory update
 
-If running on a PR / branch, write a `.vulnetix/sast/<branch>.summary.yaml` with finding counts so the `pr-security-reviewer` agent can pick it up.
+If running on a PR / branch, write a `.vulnesis/sast/<branch>.summary.yaml` with finding counts so the `pr-security-reviewer` agent can pick it up.
 
 ## Edge cases & gotchas
 

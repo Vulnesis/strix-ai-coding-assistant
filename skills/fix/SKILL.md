@@ -18,7 +18,7 @@ metadata:
 - You have a triaged CVE and want a concrete remediation proposal — not just "upgrade".
 - A version bump conflicts with peer-deps and you need to evaluate inline-as-first-party-code (Type A0) or patch (Type B).
 - You need to apply the fix, regenerate the lockfile, run a dry-run scan, and produce a CycloneDX SBOM in one workflow.
-- Generating rollback-safe manifest edits with `.vulnetix-backup` so you can revert.
+- Generating rollback-safe manifest edits with `.vulnesis-backup` so you can revert.
 - Cross-checking registry fixes vs. distro patches vs. upstream source PRs.
 
 ## Don't use for
@@ -57,12 +57,12 @@ graph LR
 ```
 ````
 
-**If `uv` is available**, richer visualizations can be generated with Python (matplotlib, plotly) and saved to `.vulnetix/`:
+**If `uv` is available**, richer visualizations can be generated with Python (matplotlib, plotly) and saved to `.vulnesis/`:
 ```bash
 command -v uv &>/dev/null && uv run --with matplotlib python3 -c '
 import matplotlib.pyplot as plt
 # ... generate chart ...
-plt.savefig(".vulnetix/chart.png", dpi=150, bbox_inches="tight")
+plt.savefig(".vulnesis/chart.png", dpi=150, bbox_inches="tight")
 '
 ```
 When Python charts are generated, display them inline and keep the Mermaid version as a text fallback.
@@ -147,9 +147,9 @@ Fix Target: <version> (source: <registry|distro <name> <version>|commit <hash>>)
 Safe Harbour: <score> (<High|Reasonable|Low> confidence)
 ```
 
-## Vulnerability Memory File (.vulnetix/memory.yaml)
+## Vulnerability Memory File (.vulnesis/memory.yaml)
 
-This skill reads `.vulnetix/memory.yaml` at start and writes after every action. The full schema, field semantics, and write rules live in [`references/memory-yaml-schema.md`](references/memory-yaml-schema.md) — load that file before making any write.
+This skill reads `.vulnesis/memory.yaml` at start and writes after every action. The full schema, field semantics, and write rules live in [`references/memory-yaml-schema.md`](references/memory-yaml-schema.md) — load that file before making any write.
 
 ## Workflow
 
@@ -157,17 +157,17 @@ The step-by-step workflow (CLI calls, branching logic, output assembly) lives in
 
 ## Error Handling
 
-- If `vulnesis vdb fixes` returns no results, inform the user that no official fix is available yet. **Automatically check for Snort rules** by running `vulnesis vdb traffic-filters "$ARGUMENTS" -o json` — if rules exist, present them as an immediate network-level mitigation. Also suggest workarounds or monitoring. Still record the vuln in `.vulnetix/memory.yaml` with `status: under_investigation`.
+- If `vulnesis vdb fixes` returns no results, inform the user that no official fix is available yet. **Automatically check for Snort rules** by running `vulnesis vdb traffic-filters "$ARGUMENTS" -o json` — if rules exist, present them as an immediate network-level mitigation. Also suggest workarounds or monitoring. Still record the vuln in `.vulnesis/memory.yaml` with `status: under_investigation`.
 - If the package is not found in the repository, confirm with the user whether it's a transitive dependency. Record as `status: not_affected`, `justification: component_not_present` if confirmed absent.
 - If manifest format is complex (Gradle, multi-module Maven), ask the user which file to edit
 - If breaking changes are expected, warn the user and recommend testing thoroughly
 - If version cannot be determined from any source, report "Unknown" with an explanation and ask the user to provide it
 - If dry-run fails, restore backups and report the conflict
-- If `.vulnetix/memory.yaml` cannot be written (permissions, etc.), warn the user but do not block the fix workflow
+- If `.vulnesis/memory.yaml` cannot be written (permissions, etc.), warn the user but do not block the fix workflow
 
 ## Security Notes
 
-- **Upgrade to the version Safe Harbour picks for the repository's strategy** (`safeHarbourStrategy` in `.vulnetix/agent.yaml`: `safest`, `stable`, `latest` or `rolling`; the agent policy defaults to `safest`). Malware is removed before any pick. `safest`, `stable` and `latest` are versions with no known vulnerability or exploit. `safest` is the highest stable release Safe Harbour clears. `stable` is the stable release closest to the one in use. `latest` is the highest stable release. `rolling` is the version closest to the one in use among the non-malware versions published on the release day of the highest version, pre-releases and versions with known vulnerabilities included. Safe Harbour is the realistic path and the version it picks may not be the latest release
+- **Upgrade to the version Safe Harbour picks for the repository's strategy** (`safeHarbourStrategy` in `.vulnesis/agent.yaml`: `safest`, `stable`, `latest` or `rolling`; the agent policy defaults to `safest`). Malware is removed before any pick. `safest`, `stable` and `latest` are versions with no known vulnerability or exploit. `safest` is the highest stable release Safe Harbour clears. `stable` is the stable release closest to the one in use. `latest` is the highest stable release. `rolling` is the version closest to the one in use among the non-malware versions published on the release day of the highest version, pre-releases and versions with known vulnerabilities included. Safe Harbour is the realistic path and the version it picks may not be the latest release
 - If a vulnerability has a **CISA KEV due date**, prioritize it as urgent
 - For **critical/high severity** vulnerabilities, recommend immediate patching even if it requires major version bumps
 - Never downgrade to an older version as a "fix" — this may introduce other vulnerabilities
@@ -178,7 +178,7 @@ The step-by-step workflow (CLI calls, branching logic, output assembly) lives in
 
 - If exploits are known, suggest running `vulnesis vdb exploits $ARGUMENTS` first to understand impact
 - After fixing, suggest re-running `vulnetix_package_search` (MCP) if adding new dependencies as alternatives
-- The `vulnetix_exploits` (MCP) and `vulnetix_package_search` (MCP) skills also read and contribute to `.vulnetix/memory.yaml` — decisions made in any skill are visible to all others
+- The `vulnetix_exploits` (MCP) and `vulnetix_package_search` (MCP) skills also read and contribute to `.vulnesis/memory.yaml` — decisions made in any skill are visible to all others
 - **When no patch is available, Safe Harbour is low (< 0.35), or the user's triage decision is not a patch** (e.g., `risk-accepted`, `deferred`, `mitigated`), automatically fetch Snort rules via `vulnesis vdb traffic-filters "$ARGUMENTS" -o json` and offer them as an interim network-level defense. Present each rule's `rawText` for direct IDS/IPS deployment.
 
 ## Edge cases & gotchas
