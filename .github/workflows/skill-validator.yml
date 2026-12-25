@@ -12,13 +12,13 @@ concurrency:
 
 jobs:
   validate:
-    runs-on: [self-hosted, Linux, X64, vulnesis-cf]
+    runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@v7.0.1
 
-      # The release binary, not Homebrew: the self-hosted runner has no brew.
+      # The release binary, not Homebrew.
       # The version is pinned and the download checked against the release's
       # own checksums.
       - name: Install skill-validator
